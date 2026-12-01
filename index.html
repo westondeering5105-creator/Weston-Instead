@@ -3,239 +3,91 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="theme-color" content="#faf8f3" />
   <meta name="description" content="Connect with Weston Deering, Account Executive and Orchestrator at Instead. Get in touch or book a 30-minute conversation." />
   <title>Weston Deering | Instead</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%3E%3Crect%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill%3D%22%23061321%22%2F%3E%3Cpath%20d%3D%22M12%2010.5h8.5c8.2%200%2013%204.7%2013%2011.6s-4.8%2011.4-13%2011.4H12m4-23v23%22%20fill%3D%22none%22%20stroke%3D%22%23F2EFE6%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22m25%2015.5%201%203.3%203.3%201-3.3%201-1%203.3-1-3.3-3.3-1%203.3-1z%22%20fill%3D%22%23B89A60%22%2F%3E%3Cpath%20d%3D%22m20%2030%204-4%202.2%202.2%201.8-1.9%203.8%203.7%22%20fill%3D%22none%22%20stroke%3D%22%23CAD9DF%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" />
   <style>
-    :root {
-      --paper:#f7f6f2;
-      --ink:#111111;
-      --soft:#6c6a65;
-      --line:#d9d7d1;
-      --white:#ffffff;
-      --lime:#b8ff3f;
-    }
+    :root { color-scheme:light; --ink:#061321; --glacial:#2b607a; --mist:#cad9df; --ivory:#f2efe6; --gold:#b89a60; --paper:#faf8f3; --muted:#475663; --line:#d9dfdb; }
     * { box-sizing:border-box; }
-    html,body { margin:0; min-height:100%; }
-    body {
-      background:var(--paper);
-      color:var(--ink);
-      font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-      -webkit-font-smoothing:antialiased;
+    html { scroll-margin-top:20px; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    a { color:inherit; }
+    :focus-visible { outline:3px solid var(--glacial); outline-offset:4px; }
+    .shell { width:min(100% - 48px,960px); margin-inline:auto; }
+    .masthead { min-height:88px; display:flex; align-items:center; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); }
+    .personal-mark { display:inline-flex; align-items:center; gap:10px; font-size:14px; font-weight:700; text-decoration:none; }
+    .personal-mark svg { width:34px; height:34px; flex:none; }
+    .wordmark { color:var(--ink); text-decoration:none; font-size:24px; font-weight:750; letter-spacing:-.07em; }
+    .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.65fr); gap:clamp(28px,6vw,84px); align-items:center; padding-block:clamp(40px,8vw,94px); }
+    .eyebrow { display:flex; align-items:center; gap:10px; margin:0 0 17px; color:var(--glacial); font-size:12px; line-height:1.4; font-weight:750; letter-spacing:.10em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:22px; height:2px; background:var(--gold); flex:none; }
+    h1,h2 { font-family:Georgia,"Times New Roman",serif; font-weight:400; letter-spacing:-.045em; }
+    h1 { margin:0; font-size:clamp(58px,9.6vw,109px); line-height:.89; }
+    h1 span { display:block; }
+    .hero-copy { max-width:440px; margin:25px 0 25px; font-size:clamp(16px,2vw,19px); color:var(--muted); }
+    .actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px 20px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:12px; min-height:49px; border:1px solid var(--ink); border-radius:7px; padding:10px 18px; background:var(--ink); color:var(--paper); text-decoration:none; font:inherit; font-size:15px; font-weight:680; cursor:pointer; }
+    .button:hover { background:var(--glacial); border-color:var(--glacial); }
+    .text-link { font-size:14px; font-weight:680; text-underline-offset:4px; color:var(--glacial); }
+    .portrait { margin:0; padding:9px; border:1px solid #b9c9cc; border-radius:15px; background:var(--ivory); position:relative; }
+    .portrait::after { content:""; position:absolute; right:-1px; bottom:-1px; border-right:2px solid var(--gold); border-bottom:2px solid var(--gold); width:32px; height:32px; border-bottom-right-radius:15px; pointer-events:none; }
+    .headshot { display:block; width:100%; height:auto; aspect-ratio:1; object-fit:cover; border-radius:8px; }
+    .contact { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding-block:15px; border-block:1px solid var(--line); }
+    .contact a { padding:8px 15px 8px 0; min-width:0; display:grid; align-content:center; gap:3px; text-decoration:none; }
+    .contact a + a { padding-left:24px; border-left:1px solid var(--line); }
+    .contact a:hover .value { text-decoration:underline; text-underline-offset:3px; }
+    .label, .field label { color:var(--muted); font-size:11px; text-transform:uppercase; font-weight:720; letter-spacing:.085em; }
+    .value { font-weight:610; font-size:15px; overflow-wrap:anywhere; }
+    .card { margin-top:38px; border:1px solid var(--line); border-radius:13px; background:#fffdf8; padding:clamp(20px,4vw,37px); }
+    h2 { margin:0; font-size:clamp(32px,5vw,48px); line-height:1.04; }
+    .intro { margin:10px 0 20px; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+    .field { display:grid; gap:6px; }
+    .field input { width:100%; min-height:47px; border:1px solid #b8c7c9; border-radius:7px; background:white; color:var(--ink); padding:8px 12px; font:inherit; }
+    .submit { margin-top:16px; }
+    .submit:disabled { opacity:.58; cursor:wait; }
+    .status { margin:8px 0 0; font-size:14px; color:var(--muted); }
+    .status:empty { margin:0; }
+    .booking-frame { width:100%; min-height:720px; border:1px solid var(--line); border-radius:10px; margin-top:8px; background:white; }
+    .booking .text-link { display:inline-block; margin-top:12px; }
+    .footer { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:36px; padding-block:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+    @media (max-width:650px) {
+      .shell { width:calc(100% - 36px); } .masthead { min-height:69px; }
+      .hero { grid-template-columns:minmax(0,1fr) minmax(0,.53fr); gap:19px; align-items:start; padding-block:38px; }
+      .hero h1 { font-size:clamp(41px,10vw,68px); } .hero .eyebrow { font-size:9px; gap:6px; margin-bottom:12px; } .eyebrow::before { width:12px; }
+      .hero-copy { margin:17px 0 19px; } .portrait { padding:5px; margin-top:23px; }
+      .contact a + a { padding-left:10px; } .contact a { padding-right:7px; } .value { font-size:13px; }
     }
-    main {
-      min-height:100svh;
-      width:min(100%,680px);
-      margin:0 auto;
-      padding:max(28px,env(safe-area-inset-top)) 24px max(28px,env(safe-area-inset-bottom));
-      display:flex;
-      flex-direction:column;
+    @media (max-width:420px) {
+      .hero { grid-template-columns:minmax(0,1fr) 98px; gap:12px; } .portrait { margin-top:27px; }
+      .contact { grid-template-columns:1fr; padding-block:5px; } .contact a { grid-template-columns:90px 1fr; gap:6px; }
+      .contact a + a { padding-left:0; border-left:0; } .grid { grid-template-columns:1fr; }
     }
-    .wordmark {
-      display:inline-block;
-      align-self:flex-start;
-      font-size:28px;
-      line-height:1;
-      font-weight:760;
-      letter-spacing:-1.6px;
-      text-decoration:none;
-      color:var(--ink);
-    }
-    .hero { margin-top:clamp(48px,10vh,88px); }
-    .hero-intro {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:16px;
-    }
-    .hero-intro .identity { min-width:0; }
-    .headshot {
-      width:clamp(112px,28vw,176px);
-      height:clamp(112px,28vw,176px);
-      aspect-ratio:1;
-      flex:none;
-      display:block;
-      object-fit:cover;
-      object-position:center;
-      border-radius:18px;
-    }
-    h1 {
-      margin:0;
-      max-width:560px;
-      font-size:clamp(42px,11vw,88px);
-      line-height:.89;
-      letter-spacing:-.065em;
-      font-weight:630;
-    }
-    .role {
-      margin:22px 0 0;
-      color:var(--soft);
-      font-size:clamp(17px,4.4vw,21px);
-      line-height:1.35;
-      letter-spacing:-.02em;
-    }
-    .event-note { margin-top:28px; padding:18px 20px; border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.55); } 
-    .event-note .eyebrow { margin:0 0 8px; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--soft); }
-    .event-note p:last-child { margin:0; font-size:15px; line-height:1.5; }
-    .contact {
-      margin-top:44px;
-      border-top:1px solid var(--line);
-    }
-    .contact a {
-      min-height:62px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:24px;
-      border-bottom:1px solid var(--line);
-      color:var(--ink);
-      text-decoration:none;
-      font-size:16px;
-      letter-spacing:-.015em;
-    }
-    .contact .label {
-      color:var(--soft);
-      font-size:13px;
-      text-transform:uppercase;
-      letter-spacing:.055em;
-    }
-    .contact .value { text-align:right; }
-    .lead-card {
-      margin-top:48px;
-      border-top:1px solid var(--line);
-      padding-top:28px;
-    }
-    .lead-card h2 {
-      margin:0;
-      font-size:28px;
-      letter-spacing:-.04em;
-      font-weight:620;
-    }
-    .lead-card .intro {
-      margin:10px 0 24px;
-      color:var(--soft);
-      font-size:15px;
-      line-height:1.5;
-    }
-    .grid { display:grid; gap:14px; }
-    .field { display:grid; gap:7px; }
-    .field label {
-      color:var(--soft);
-      font-size:12px;
-      text-transform:uppercase;
-      letter-spacing:.06em;
-    }
-    .field input {
-      width:100%;
-      min-height:50px;
-      border:1px solid var(--line);
-      border-radius:14px;
-      background:rgba(255,255,255,.5);
-      color:var(--ink);
-      padding:0 14px;
-      font:inherit;
-      font-size:16px;
-      outline:none;
-    }
-    .field input:focus {
-      border-color:#77736c;
-      box-shadow:0 0 0 3px rgba(17,17,17,.06);
-    }
-    .submit,
-    .book-button {
-      width:100%;
-      min-height:58px;
-      border-radius:999px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      padding:15px 22px;
-      font-size:16px;
-      font-weight:700;
-      letter-spacing:-.02em;
-    }
-    .submit {
-      margin-top:18px;
-      border:1px solid rgba(17,17,17,.16);
-      cursor:pointer;
-      color:#111;
-      background:linear-gradient(120deg,#8f948f 0%,#d8dcd6 20%,#b8ff3f 48%,#d5d9d3 72%,#7f8580 100%);
-      background-size:180% 180%;
-      box-shadow:inset 0 1px 0 rgba(255,255,255,.72),0 7px 20px rgba(0,0,0,.07);
-    }
-    .submit:disabled { opacity:.55; cursor:wait; }
-    .status {
-      min-height:22px;
-      margin:10px 2px 0;
-      color:var(--soft);
-      font-size:13px;
-      line-height:1.45;
-    }
-    .booking {
-      margin-top:28px;
-      padding-top:28px;
-      border-top:1px solid var(--line);
-    }
-    .booking h2 {
-      margin:0;
-      font-size:28px;
-      letter-spacing:-.04em;
-      font-weight:620;
-    }
-    .booking-frame {
-      width:100%;
-      min-height:720px;
-      margin-top:18px;
-      border:0;
-      border-radius:18px;
-      background:#fff;
-    }
-    .book-button {
-      background:#111;
-      color:#fff;
-      text-decoration:none;
-    }
-    .support {
-      margin:12px auto 0;
-      max-width:340px;
-      text-align:center;
-      color:var(--soft);
-      font-size:14px;
-      line-height:1.45;
-    }
-    @media (min-width:640px) {
-      main { padding-left:36px; padding-right:36px; }
-      .hero { margin-top:110px; }
-      .grid.two { grid-template-columns:1fr 1fr; }
-    }
-    @media (max-width:430px) {
-      .contact a {
-        align-items:flex-start;
-        flex-direction:column;
-        justify-content:center;
-        gap:5px;
-        padding:14px 0;
-      }
-      .contact .value { text-align:left; }
-    }
+    @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
   </style>
 </head>
 <body>
-  <main>
+  <header class="shell masthead">
+    <a class="personal-mark" href="/" aria-label="Weston Deering home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#061321"/><path d="M12 10.5h8.5c8.2 0 13 4.7 13 11.6s-4.8 11.4-13 11.4H12m4-23v23" fill="none" stroke="#F2EFE6" stroke-width="1.7" stroke-linecap="round"/><path d="m25 15.5 1 3.3 3.3 1-3.3 1-1 3.3-1-3.3-3.3-1 3.3-1z" fill="#B89A60"/><path d="m20 30 4-4 2.2 2.2 1.8-1.9 3.8 3.7" fill="none" stroke="#CAD9DF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>Weston Deering</span></a>
     <a class="wordmark" href="https://www.instead.com/" aria-label="Instead">instead</a>
-
-    <section class="hero">
-      <div class="hero-intro">
-        <div class="identity">
-          <h1>Weston<br>Deering</h1>
-          <p class="role">Account Executive / Orchestrator</p>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="intro-title">
+      <div>
+        <p class="eyebrow">Account Executive at Instead</p>
+        <h1 id="intro-title"><span>Weston</span> <span>Deering</span></h1>
+        <p class="hero-copy">I help accounting firms see where Instead fits into the way they already work.</p>
+        <div class="actions">
+          <a class="button" href="#booking">Book 30 minutes <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4 8h8m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="text-link" href="#contact">Get in touch</a>
         </div>
-        <img class="headshot" src="Weston%E2%80%99s%20warm%2C%20rugged%20work%20portrait%20%281%29.png" alt="Weston Deering smiling in a black Instead shirt" width="1254" height="1254" />
       </div>
-
-      <aside class="event-note" aria-label="Current event"><p class="eyebrow">San Antonio · November 10–11, 2026</p><p><strong>Connecting at the AI Native Exchange?</strong> I’m here with Instead, exploring what AI-native accounting firms can build next. Leave your details below or book a conversation to keep in touch.</p></aside>
-
-      <div class="contact" aria-label="Contact information">
+      <figure class="portrait">
+        <img class="headshot" src="Weston%E2%80%99s%20warm%2C%20rugged%20work%20portrait%20%281%29.png" alt="Weston Deering smiling in a black Instead shirt" width="1254" height="1254" />
+      </figure>
+    </section>
+      <div class="contact" id="contact" aria-label="Contact information">
         <a href="mailto:Weston@instead.com">
           <span class="label">Email</span>
           <span class="value">Weston@instead.com</span>
@@ -249,12 +101,21 @@
           <span class="value">Weston Deering</span>
         </a>
       </div>
+    <section class="card booking" id="booking" aria-labelledby="booking-title">
+      <h2 id="booking-title">Book 30 minutes</h2>
+      <p class="intro">Pick a time to talk through your firm’s workflow and see where Instead could fit.</p>
+        <iframe
+          class="booking-frame"
+          src="https://corvee.chilipiper.com/me/weston-deering/instead-agents"
+          title="Book 30 minutes with Weston Deering"
+          loading="lazy"
+          allow="clipboard-write"
+        ></iframe>
+      <a class="text-link" href="https://corvee.chilipiper.com/me/weston-deering/instead-agents" target="_blank" rel="noopener">Open booking in a new tab</a>
     </section>
-
-    <section class="lead-card" aria-labelledby="connect-title">
+    <section class="card lead-card" aria-labelledby="connect-title">
       <h2 id="connect-title">Stay connected</h2>
-      <p class="intro">Leave your contact details so we can stay in touch, or book a 30-minute conversation with me below.</p>
-
+      <p class="intro">Not ready to book? Leave your details and we can stay in touch.</p>
       <form id="lead-form">
         <div class="grid two">
           <div class="field">
@@ -278,24 +139,11 @@
           </div>
         </div>
 
-        <button class="submit" id="submit-button" type="submit">Connect with Weston</button>
+        <button class="button submit" id="submit-button" type="submit">Connect with Weston</button>
         <div class="status" id="status" aria-live="polite"></div>
       </form>
-
-      <div class="booking" id="booking">
-        <h2>Book 30 minutes</h2>
-        <p class="intro">Want to keep going? Pick a time that works for you without leaving this page.</p>
-        <iframe
-          class="booking-frame"
-          src="https://corvee.chilipiper.com/me/weston-deering/instead-agents"
-          title="Book 30 minutes with Weston Deering"
-          loading="lazy"
-          allow="clipboard-write"
-        ></iframe>
-        <a class="book-button" style="margin-top:14px;" href="https://corvee.chilipiper.com/me/weston-deering/instead-agents" target="_blank" rel="noopener">Open booking in a new tab</a>
-        <p class="support">Explore how Instead could fit your firm.</p>
-      </div>
     </section>
+    <footer class="footer"><span>Weston Deering</span><span>WestonDeering.com</span></footer>
   </main>
 
   <script>
@@ -316,7 +164,7 @@
         email: document.getElementById('email').value.trim(),
         firm: document.getElementById('firm').value.trim(),
         phone: document.getElementById('phone').value.trim(),
-        source: 'Weston Deering landing page | AI Native Exchange 2026 | event/tradeshow/aina-instead',
+        source: 'WestonDeering.com | landing page',
         notes: ''
       };
 
@@ -330,7 +178,7 @@
 
         status.textContent = 'Got it — I have your info. You can book below if you want to grab time now.';
         button.textContent = 'Connected';
-        document.getElementById('booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById('booking').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
       } catch (error) {
         status.textContent = 'Something went wrong saving your info. You can still book below or contact me directly.';
         button.disabled = false;
