@@ -17,7 +17,7 @@
     .shell { width:min(100% - 48px,960px); margin-inline:auto; }
     .masthead { min-height:88px; display:flex; align-items:center; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); }
     .personal-mark { display:inline-flex; align-items:center; gap:10px; font-size:14px; font-weight:700; text-decoration:none; }
-    .personal-mark svg { width:34px; height:34px; flex:none; }
+    .masthead-crest { display:block; width:36px; height:auto; flex:none; border-radius:4px; }
     .wordmark { color:var(--ink); text-decoration:none; font-size:24px; font-weight:750; letter-spacing:-.07em; }
     .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.65fr); gap:clamp(28px,6vw,84px); align-items:center; padding-block:clamp(40px,8vw,94px); }
     .eyebrow { display:flex; align-items:center; gap:10px; margin:0 0 17px; color:var(--glacial); font-size:12px; line-height:1.4; font-weight:750; letter-spacing:.10em; text-transform:uppercase; }
@@ -78,7 +78,6 @@
     :root { --hero-blue:#2b607a; --contour:#8c826e; }
     .masthead { min-height:94px; }
     .personal-mark { color:var(--hero-blue); font:700 clamp(20px,3.2vw,30px)/1.12 Georgia,"Times New Roman",serif; letter-spacing:-.035em; }
-    .personal-mark svg { width:44px; height:44px; }
     .brand-links { flex:none; display:grid; justify-items:end; gap:3px; color:#111; }
     .brand-links .wordmark { color:#111; line-height:1.03; font-size:30px; }
     .brand-links .trial { color:#111; font-size:13px; font-weight:620; line-height:1.4; text-underline-offset:3px; }
@@ -114,7 +113,7 @@
       .portrait-stage { width:min(76%,340px); margin:8px auto 0; }
       .brand-links .wordmark { font-size:24px; }
       .brand-links .trial { font-size:12px; }
-      .personal-mark svg { width:35px; height:35px; }
+      .masthead-crest { width:28px; }
       .footer { grid-template-columns:minmax(0,1fr) minmax(0,1fr); row-gap:14px; }
       .legacy-crest { grid-row:1; grid-column:1/-1; justify-self:center; width:min(43%,170px); }
     }
@@ -127,7 +126,7 @@
 </head>
 <body>
   <header class="shell masthead">
-    <a class="personal-mark" href="/" aria-label="Weston Deering home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="10" fill="#061321"/><path d="M12 10.5h8.5c8.2 0 13 4.7 13 11.6s-4.8 11.4-13 11.4H12m4-23v23" fill="none" stroke="#F2EFE6" stroke-width="1.7" stroke-linecap="round"/><path d="m25 15.5 1 3.3 3.3 1-3.3 1-1 3.3-1-3.3-3.3-1 3.3-1z" fill="#B89A60"/><path d="m20 30 4-4 2.2 2.2 1.8-1.9 3.8 3.7" fill="none" stroke="#CAD9DF" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/></svg> <span>Weston Deering</span></a>
+    <a class="personal-mark" href="/" aria-label="Weston Deering home"><img class="masthead-crest" src="deering-legacy.webp" alt="" width="480" height="600" decoding="async" /> <span>Weston Deering</span></a>
     <nav class="brand-links" aria-label="Instead">
       <a class="wordmark" href="https://www.instead.com/" aria-label="Instead home">instead</a>
       <a class="trial" href="https://app.instead.com/signup">Try Instead <span aria-hidden="true">↗</span></a>
