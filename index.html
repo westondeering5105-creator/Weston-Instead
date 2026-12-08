@@ -8,7 +8,7 @@
   <title>Weston Deering | Instead</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%3E%3Crect%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2210%22%20fill%3D%22%23061321%22%2F%3E%3Cpath%20d%3D%22M12%2010.5h8.5c8.2%200%2013%204.7%2013%2011.6s-4.8%2011.4-13%2011.4H12m4-23v23%22%20fill%3D%22none%22%20stroke%3D%22%23F2EFE6%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22m25%2015.5%201%203.3%203.3%201-3.3%201-1%203.3-1-3.3-3.3-1%203.3-1z%22%20fill%3D%22%23B89A60%22%2F%3E%3Cpath%20d%3D%22m20%2030%204-4%202.2%202.2%201.8-1.9%203.8%203.7%22%20fill%3D%22none%22%20stroke%3D%22%23CAD9DF%22%20stroke-width%3D%221%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E" />
   <style>
-    :root { color-scheme:light; --ink:#061321; --glacial:#2b607a; --mist:#cad9df; --ivory:#f2efe6; --gold:#b89a60; --paper:#faf8f3; --muted:#475663; --line:#d9dfdb; }
+    :root { color-scheme:light; --ink:#061321; --glacial:#2b607a; --mist:#cad9df; --ivory:#f2efe6; --gold:#b89a60; --paper:#faf8f3; --muted:#475663; --line:#ded8cb; }
     * { box-sizing:border-box; }
     html { scroll-margin-top:20px; }
     body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
@@ -52,7 +52,7 @@
     .intro { margin:10px 0 20px; color:var(--muted); }
     .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
     .field { display:grid; gap:6px; }
-    .field input { width:100%; min-height:47px; border:1px solid #b8c7c9; border-radius:7px; background:white; color:var(--ink); padding:8px 12px; font:inherit; }
+    .field input { width:100%; min-height:47px; border:1px solid #cfc7b8; border-radius:7px; background:white; color:var(--ink); padding:8px 12px; font:inherit; }
     .submit { margin-top:16px; }
     .submit:disabled { opacity:.58; cursor:wait; }
     .status { margin:8px 0 0; font-size:14px; color:var(--muted); }
@@ -74,8 +74,8 @@
     }
     @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth; } }
 
-    /* Heritage homepage: retain the site's existing marks and routes. */
-    :root { --hero-green:#123e34; --hero-blue:#0e526e; --contour:#6d8a7d; }
+    /* Deering palette: warm neutrals, midnight ink, glacial-blue accents. */
+    :root { --hero-blue:#2b607a; --contour:#8c826e; }
     .masthead { min-height:94px; }
     .personal-mark { color:var(--hero-blue); font:700 clamp(20px,3.2vw,30px)/1.12 Georgia,"Times New Roman",serif; letter-spacing:-.035em; }
     .personal-mark svg { width:44px; height:44px; }
@@ -83,23 +83,24 @@
     .brand-links .wordmark { color:#111; line-height:1.03; font-size:30px; }
     .brand-links .trial { color:#111; font-size:13px; font-weight:620; line-height:1.4; text-underline-offset:3px; }
     .hero { grid-template-columns:minmax(0,1.06fr) minmax(0,.83fr); gap:clamp(24px,5.5vw,67px); padding:clamp(51px,6.7vw,82px) clamp(0px,2.5vw,25px) clamp(48px,6.7vw,83px); }
-    .hero h1 { font-size:clamp(50px,8vw,98px); line-height:.94; color:var(--hero-green); font-weight:700; letter-spacing:-.061em; }
-    .eyebrow { color:#514832; letter-spacing:.145em; }
+    .hero h1 { font-size:clamp(50px,8vw,98px); line-height:.94; color:var(--ink); font-weight:700; letter-spacing:-.061em; }
+    .eyebrow { color:var(--muted); letter-spacing:.145em; }
     .hero-copy { margin-block:23px 24px; }
     .hero-copy p { margin:0 0 .69em; }
     .hero-copy p:last-child { margin:0; }
-    .hero .button { background:var(--hero-green); border-color:var(--hero-green); }
+    .hero-copy .off-clock { color:var(--muted); font-size:.88em; }
+    .hero .button { background:var(--ink); border-color:var(--ink); }
     .hero .button:hover { background:var(--hero-blue); border-color:var(--hero-blue); }
     .hero .text-link { color:var(--hero-blue); }
     .portrait-stage { min-width:0; position:relative; isolation:isolate; }
     .contours { pointer-events:none; position:absolute; inset:-15%; width:130%; height:130%; z-index:-1; color:var(--contour); opacity:.42; }
-    .portrait { margin:0; padding:0; border:1px solid #d4b987; border-radius:13px; background:var(--ivory); }
+    .portrait { margin:0; padding:0; border:1px solid #cbb487; border-radius:13px; background:var(--ivory); }
     .portrait::after { content:none; }
     .headshot { border-radius:12px; }
     .north-star { position:absolute; pointer-events:none; width:clamp(25px,4vw,39px); height:auto; top:-14px; right:-13px; filter:drop-shadow(0 0 4px var(--paper)); }
-    .footer { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:end; gap:16px; padding-block:26px; font:700 15px/1.3 Georgia,"Times New Roman",serif; color:var(--ink); }
+    .footer { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:16px; padding-block:32px 39px; font:700 15px/1.3 Georgia,"Times New Roman",serif; color:var(--ink); }
     .footer span:last-child { text-align:right; }
-    .heritage-crest { display:block; width:clamp(128px,21vw,205px); height:auto; border-radius:9px; box-shadow:0 5px 20px #06132116; }
+    .legacy-crest { display:block; width:clamp(136px,20vw,191px); height:auto; border-radius:9px; box-shadow:0 3px 14px #06132115; }
     @media (max-width:650px) {
       .masthead { min-height:74px; }
       .hero { grid-template-columns:1fr; gap:32px; padding:35px 0 38px; }
@@ -115,7 +116,7 @@
       .brand-links .trial { font-size:12px; }
       .personal-mark svg { width:35px; height:35px; }
       .footer { grid-template-columns:minmax(0,1fr) minmax(0,1fr); row-gap:14px; }
-      .heritage-crest { grid-row:1; grid-column:1/-1; justify-self:center; width:min(43%,170px); }
+      .legacy-crest { grid-row:1; grid-column:1/-1; justify-self:center; width:min(43%,170px); }
     }
     @media (max-width:350px) {
       .masthead { gap:9px; }
@@ -140,6 +141,7 @@
         <div class="hero-copy">
           <p>I like figuring out how things work and making them work better.</p>
           <p>At Instead, I help accounting firms build AI into the way they serve clients. We shape the workflows around their team, not the other way around.</p>
+          <p class="off-clock">Off the clock, I’m usually tinkering, building something, or hiding in the woods with my family.</p>
         </div>
         <div class="actions">
           <a class="button" href="#booking">Book 30 minutes <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M4 8h8m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -157,7 +159,6 @@
         </svg>
       </div>
     </section>
-    <p class="intro">Off the clock, I’m usually tinkering, building something, or hiding in the woods with my family.</p>
       <div class="contact" id="contact" aria-label="Contact information">
         <a href="mailto:Weston@instead.com">
           <span class="label">Email</span>
@@ -219,7 +220,7 @@
     </section>
     <footer class="footer">
       <span>Weston Deering</span>
-      <img class="heritage-crest" src="deering-heritage.png" alt="Deering Heritage family crest" width="481" height="575" loading="lazy" decoding="async" />
+      <img class="legacy-crest" src="deering-legacy.webp" alt="Deering Legacy family crest" width="480" height="600" loading="lazy" decoding="async" />
       <span>WestonDeering.com</span>
     </footer>
   </main>
