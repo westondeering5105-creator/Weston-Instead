@@ -64,6 +64,7 @@ function printWorld(w){
 }
 function chapter(c){
  const el=q('#chapter');el.replaceChildren();const w=getWorld(c);
+ if(c.slug==='land-neighbors'){window.renderDeeringNeighbors(el,c,w,chapterListHref(c));return;}
  head(el,'CHAPTER '+(c.chapterNumber??(chapters.indexOf(c)+2))+' • '+(w?.title??c.subtitle).toUpperCase(),c.title);
  const card=n('div','lesson-body');card.append(n('p','kicker dark','ASK'),n('p','intro',c.ask));
  const labels=c.visualLabels??(c.slug==='water'?['Sunlight • bright','Twilight • dim','Midnight • no sunlight']:c.slug==='map'?['Pacific','Atlantic','Indian','Arctic','Southern']:[]);
@@ -75,7 +76,7 @@ function chapter(c){
  for(const [label,url] of c.sources)sources.append(link(label,url,''));
  card.append(sources);el.append(card);const actions=n('div','actions');actions.append(link('Play 5 questions','#quiz-'+c.slug),link('All chapters',chapterListHref(c),'btn light'));el.append(actions);
 }
-function route(focus=true){let route=location.hash.slice(1),target='home';if(route==='main')return;if(['learn','creatures','expeditions'].includes(route))target=route;const world=worlds.find(w=>w.slug===route);if(world){target='expedition';worldPage(world);}const toPrint=worlds.find(w=>'print-'+w.slug===route);if(toPrint){target='field-print';printWorld(toPrint);}const chapterData=chapters.find(c=>c.slug===route);if(chapterData){target='chapter';chapter(chapterData);}const slug=route==='quiz'&&creatureBank.length?'creatures':chapters.find(c=>'quiz-'+c.slug===route)?.slug;if(slug){target='quiz';useBank(slug);quiz();}const m=route.match(/^lesson-([1-5])$/);if(m&&lessons.length){target='lesson';lesson(Number(m[1])-1);}for(const el of document.querySelectorAll('.screen'))el.hidden=el.id!==target;if(focus){document.querySelector('#'+target+' h1')?.focus();window.scrollTo(0,0);}}
+function route(focus=true){let route=location.hash.slice(1),target='home';if(route==='main'){q('#main').focus();return;}document.body.classList.toggle('is-deering-pilot',route==='land-neighbors');if(['learn','creatures','expeditions'].includes(route))target=route;const world=worlds.find(w=>w.slug===route);if(world){target='expedition';worldPage(world);}const toPrint=worlds.find(w=>'print-'+w.slug===route);if(toPrint){target='field-print';printWorld(toPrint);}const chapterData=chapters.find(c=>c.slug===route);if(chapterData){target='chapter';chapter(chapterData);}const slug=route==='quiz'&&creatureBank.length?'creatures':chapters.find(c=>'quiz-'+c.slug===route)?.slug;if(slug){target='quiz';useBank(slug);quiz();}const m=route.match(/^lesson-([1-5])$/);if(m&&lessons.length){target='lesson';lesson(Number(m[1])-1);}for(const el of document.querySelectorAll('.screen'))el.hidden=el.id!==target;if(focus){document.querySelector('#'+target+' h1')?.focus();window.scrollTo(0,0);}}
 expeditionTiles();
 route(false);
 window.addEventListener('hashchange',()=>route());

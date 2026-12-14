@@ -1,7 +1,7 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3d"><meta name="description" content="Explore oceans, land, rivers and outdoor skills with Ruckus, the Raccoon Ranger."><title>Deering Explorers | Field Guide & Games</title><link rel="stylesheet" href="style.css?v=3"><link rel="icon" href="ranger.svg" type="image/svg+xml"><script src="chapters.js" defer></script><script src="field-expeditions.js" defer></script><script src="game.js?v=3" defer></script><link rel="stylesheet" href="ruckus-ask.css"><script src="ruckus-ask.js?v=2" defer></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3d"><meta name="description" content="Explore oceans, land, rivers and outdoor skills with Ruckus, the Raccoon Ranger."><title>Deering Explorers | Field Guide & Games</title><link rel="stylesheet" href="style.css?v=3"><link rel="icon" href="ranger.svg" type="image/svg+xml"><script src="chapters.js" defer></script><script src="field-expeditions.js" defer></script><link rel="stylesheet" href="pilot-approved.css"><script src="pilot.js" defer></script><script src="game.js?v=4" defer></script><link rel="stylesheet" href="ruckus-ask.css"><script src="ruckus-ask.js?v=2" defer></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast"><div class="shell bar"><a class="wordmark" href="#home"><span aria-hidden="true">✦</span> Deering Explorers</a><nav aria-label="Expedition navigation"><a href="/"><span class="compact">Weston’s </span>Home</a><a href="#expeditions">Expeditions</a><a href="#quiz">Play</a></nav></div></header>
+<header class="mast"><div class="shell bar"><a class="wordmark" href="#home"><img hidden class="pilot-crest" src="pilot-assets/approved-crest.webp" alt="Deering family crest" width="52" height="65"><span aria-hidden="true">✦</span> Deering Explorers</a><nav aria-label="Expedition navigation"><a href="/"><span class="compact">Weston’s </span>Home</a><a href="#expeditions">Expeditions</a><a href="#quiz">Play</a></nav></div></header>
 <main id="main" tabindex="-1">
 <section id="home" class="screen">
 <div class="sea"><div class="shell hero"><div><div class="kicker"><span>✦</span> RUCKUS’S FIELD CLUB</div><h1 tabindex="-1">Deering<br>Explorers</h1><p class="lead">Follow Ruckus, the Raccoon Ranger, from the ocean floor to the desert trail. Pick an expedition, try a field test, and see what you can discover.</p><div class="actions"><a class="btn gold" href="#expeditions">Choose an expedition</a><a class="btn outline" href="#learn">Explore the ocean</a></div></div><figure><img width="400" height="360" src="ranger.svg?v=2" alt="Ruckus, the Raccoon Ranger, a raccoon in a ranger hat and gold neckerchief"><figcaption>RUCKUS <span>•</span> THE RACCOON RANGER</figcaption><p class="kit-line">FIELD KIT: HAT · COMPASS · CREST PATCH</p><div class="peek-badge" aria-label="Ocean Explorer badge"><img src="crest.webp" alt="Deering family crest" width="33" height="41"><span>✦</span></div></figure></div></div>
@@ -26,6 +26,34 @@
 <section id="quiz" class="screen shell inner game" hidden></section>
 </main>
 <footer><div class="shell foot"><span>✦ &nbsp; DEERING EXPLORERS</span><span>Follow the clues. Stay curious.</span><a href="Ocean-Field-Guide.pdf" download>Field guide PDF</a></div></footer>
+<template id="deering-pilot-template">
+<div id="deering-pilot">
+ <div class="pilot-content">
+  <span class="contour left" aria-hidden="true"></span><span class="contour right" aria-hidden="true"></span>
+  <p class="eyebrow"></p>
+  <div class="title-row"><h1 tabindex="-1"></h1><span class="north-star" aria-hidden="true">✦</span></div>
+  <nav class="trail" aria-label="In this chapter"><a href="#pilot-ask">Ask</a><a href="#pilot-spot">Spot</a><a href="#pilot-try">Try</a><a href="#pilot-play">Play</a></nav>
+  <section class="ask" id="pilot-ask" aria-labelledby="pilot-question">
+   <div class="ask-copy"><p class="section-label">01 / ASK</p><h2 id="pilot-question"></h2><p class="invitation" id="pilot-invitation">Can you spot the baby cactus? Tap it.</p></div>
+   <ul class="clues" aria-label="Clues in this chapter"></ul>
+   <figure class="teaching-figure">
+    <div class="picture cursor-interaction">
+     <img class="teaching-image" src="pilot-assets/palo-verde.webp" width="1536" height="1024" alt="A broad palo verde tree and a tiny saguaro standing on the desert ground beneath it." draggable="false">
+     <svg class="shadow-overlay" aria-hidden="true" viewBox="0 0 1536 1024"><path class="shade-outline" d="M 423 767 C 562 730 709 752 786 741 C 873 741 970 770 1079 762 C 1187 769 1307 812 1410 811 C 1466 824 1493 856 1469 879 C 1397 914 1270 901 1190 914 C 1060 944 903 924 786 930 C 654 927 568 900 493 865 C 445 846 377 839 348 812 C 352 790 387 779 423 767 Z" pathLength="1"></path><ellipse class="cactus-ring" cx="900" cy="842" rx="54" ry="74"></ellipse></svg>
+     <button class="hotspot cursor-interaction" type="button" aria-label="Baby saguaro" aria-describedby="pilot-invitation" aria-pressed="false"></button>
+    </div>
+    <figcaption class="feedback-line"><span class="feedback" role="status" aria-live="polite" aria-atomic="true"></span><button class="replay cursor-interaction" type="button" hidden>Try again</button></figcaption>
+   </figure>
+  </section>
+  <section class="spot" id="pilot-spot" aria-label="Spot"><p class="section-label">02 / SPOT</p><div class="reading"></div></section>
+  <section class="try" id="pilot-try" aria-label="Try"><p class="section-label">03 / TRY</p><p class="try-box"></p></section>
+  <details class="grownup"><summary class="cursor-interaction">Read more with a grown-up</summary><ul class="sources"></ul></details>
+  <section class="play" id="pilot-play" aria-label="Play"><p class="section-label">04 / PLAY</p><a class="action primary" href="#quiz-land-neighbors">Play 5 questions</a><a class="action" href="#land">All chapters</a></section>
+  <footer class="footer"><span class="footer-brand"><span aria-hidden="true">✦</span>DEERING EXPLORERS</span><span>Follow the clues. Stay curious.</span><a href="Ocean-Field-Guide.pdf" download="">Field guide PDF</a></footer>
+ </div>
+ </div>
+
+</template>
 <template id="badge-template"><div class="merit" aria-label="Ocean Explorer merit badge with the Deering crest"><div>OCEAN EXPLORER</div><img src="crest.webp" alt="Deering family crest" width="76" height="95"><div>✦ DEERING ✦</div></div></template>
 <aside hidden id="ask-ruckus" aria-label="Ask Ruckus">
 <section hidden class="ruckus-panel" role="region" id="ruckus-panel" aria-labelledby="ruckus-panel-title"><div class="ruckus-top"><h2 id="ruckus-panel-title">Ruckus’s Field Notes</h2><button type="button" class="ruckus-close" aria-label="Close Ask Ruckus">&times;</button></div>
