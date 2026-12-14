@@ -1,6 +1,11 @@
 'use strict';
 let lessons=[], creatureBank=[], bank=[], active='creatures', games={}, game, startError=false;
-const chapters=window.oceanChapters;
+const worlds=window.fieldExpeditions||[];
+const chapters=[...window.oceanChapters,...worlds.flatMap(w=>w.chapters.map((c,i)=>({...c,world:w.slug,chapterNumber:i+1})))];
+const getWorld=(c)=>worlds.find(w=>w.slug===c?.world);
+const activeChapter=()=>chapters.find(c=>c.slug===active);
+const chapterListHref=(c)=>getWorld(c)?'#'+getWorld(c).slug:'#learn';
+const finished=new Set();
 const fresh=()=>({i:0,score:0,answered:false});
 const q=(s)=>document.querySelector(s);
 const n=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!=null)a.textContent=text;return a};
@@ -12,15 +17,66 @@ function lesson(i){const el=q('#lesson'),l=lessons[i];el.replaceChildren();head(
 function restart(){game=games[active]=fresh();quiz(true);}
 function useBank(slug){active=slug;bank=slug==='creatures'?creatureBank:chapters.find(c=>c.slug===slug).q;game=games[active]??(games[active]=fresh());}
 function quiz(focus=false){const el=q('#quiz');el.replaceChildren();
- if(game.i>=bank.length){head(el,'MISSION COMPLETE','Badge earned!');const card=n('div','quiz-card');card.append(q('#badge-template').content.cloneNode(true),n('p','intro','You found '+game.score+' of '+bank.length+' answers.'),n('p','','That’s a full dive. Every answer you missed was another thing you learned.'));const row=n('div','actions');row.append(button('Play again',restart),link('Revisit this chapter','#'+active,'btn light'),link('All chapters','#learn','btn light'));card.append(row);el.append(card);}
- else {const [prompt,...rest]=bank[game.i];const [a,b,c,correct,why,topic]=rest;head(el,'RUCKUS’S CHALLENGE','Ocean trivia');const status=n('div','progress');status.append(n('span','','Question '+(game.i+1)+' of '+bank.length),n('span','','Score: '+game.score));el.append(status);const tr=n('div','track'),bar=n('span');tr.setAttribute('aria-hidden','true');bar.style.width=(game.i/bank.length*100)+'%';tr.append(bar);el.append(tr);const card=n('div','quiz-card'),h=n('h2','',prompt),opts=n('div','answers'),fb=n('div','feedback'),go=n('div','actions');h.tabIndex=-1;fb.setAttribute('aria-live','polite');card.append(h,opts,fb,go);el.append(card);
+ if(game.i>=bank.length){const ch=activeChapter(),world=getWorld(ch);finished.add(active);const stamps=world?.chapters.filter(c=>finished.has(c.slug)).length??0;const won=!world||stamps===world.chapters.length;head(el,'MISSION COMPLETE',won?'Badge earned!':'Field stamp earned!');const card=n('div','quiz-card');if(won)card.append(badge(world?.badge));card.append(n('p','intro','You found '+game.score+' of '+bank.length+' answers.'),n('p','',world?(won?'You finished every chapter in this expedition!':'You’ve earned '+stamps+' of '+world.chapters.length+' stamps. Finish all three to collect your badge.'):'That’s a full dive. Every answer you missed was another thing you learned.'));const row=n('div','actions');row.append(button('Play again',restart),link('Revisit this chapter','#'+active,'btn light'),link('All chapters',chapterListHref(ch),'btn light'));card.append(row);el.append(card);}
+ else {const [prompt,...rest]=bank[game.i];const [a,b,c,correct,why,topic]=rest;head(el,'RUCKUS’S CHALLENGE',getWorld(activeChapter())?'Field challenge':'Ocean trivia');const status=n('div','progress');status.append(n('span','','Question '+(game.i+1)+' of '+bank.length),n('span','','Score: '+game.score));el.append(status);const tr=n('div','track'),bar=n('span');tr.setAttribute('aria-hidden','true');bar.style.width=(game.i/bank.length*100)+'%';tr.append(bar);el.append(tr);const card=n('div','quiz-card'),h=n('h2','',prompt),opts=n('div','answers'),fb=n('div','feedback'),go=n('div','actions');h.tabIndex=-1;fb.setAttribute('aria-live','polite');card.append(h,opts,fb,go);el.append(card);
   function showAnswer(chosen){game.answered=true;game.chosen=chosen;[...opts.children].forEach((btn,index)=>{btn.disabled=true;if(index===correct){btn.classList.add('good');btn.textContent+=' ✓';}else if(index===chosen){btn.classList.add('miss');btn.textContent+=' ×';}});status.lastChild.textContent='Score: '+game.score;fb.replaceChildren(n('strong','',chosen===correct?'You got it!':'Good guess!'),n('span','',why));const next=button(game.i===bank.length-1?'See my badge':'Next question',()=>{game.i++;game.answered=false;quiz(true);});go.replaceChildren(next,link('Read this lesson',active==='creatures'?'#lesson-'+(topic+1):'#'+active,'btn light'));return next;}
   [a,b,c].forEach((label,idx)=>opts.append(button(label,()=>{if(game.answered)return;if(idx===correct)game.score++;showAnswer(idx).focus();},'btn option')));
   if(game.answered)showAnswer(game.chosen);if(focus)h.focus();
  }
  if(focus&&game.i>=bank.length)el.querySelector('h1').focus();
 }
-function chapter(c){const el=q('#chapter');el.replaceChildren();head(el,'CHAPTER '+(chapters.indexOf(c)+2)+' • '+c.subtitle.toUpperCase(),c.title);const card=n('div','lesson-body');card.append(n('p','intro',c.ask));const key=n('ul','field-key '+c.slug);key.setAttribute('aria-label',c.slug==='water'?'Light zones from shallow to deep':'The five ocean regions');const labels=c.slug==='water'?['Sunlight • bright','Twilight • dim','Midnight • no sunlight']:['Pacific','Atlantic','Indian','Arctic','Southern'];labels.forEach(label=>key.append(n('li','',label)));card.append(key);c.facts.forEach(([title,copy])=>card.append(n('h3','',title),n('p','',copy)));card.append(n('h3','','Ruckus’s field test'),n('p','clue',c.tryIt));const sources=n('details','source-list');sources.append(n('summary','','Read more with a grown-up'));for(const [label,url] of c.sources)sources.append(link(label,url,''));card.append(sources);el.append(card);const actions=n('div','actions');actions.append(link('Play 5 questions','#quiz-'+c.slug),link('All chapters','#learn','btn light'));el.append(actions);}
-function route(focus=true){let route=location.hash.slice(1),target='home';if(route==='main')return;if(['learn','creatures'].includes(route))target=route;const chapterData=chapters.find(c=>c.slug===route);if(chapterData){target='chapter';chapter(chapterData);}const slug=route==='quiz'&&creatureBank.length?'creatures':chapters.find(c=>'quiz-'+c.slug===route)?.slug;if(slug){target='quiz';useBank(slug);quiz();}const m=route.match(/^lesson-([1-5])$/);if(m&&lessons.length){target='lesson';lesson(Number(m[1])-1);}for(const el of document.querySelectorAll('.screen'))el.hidden=el.id!==target;if(focus){document.querySelector('#'+target+' h1')?.focus();window.scrollTo(0,0);}}
+function badge(label){
+ const fragment=q('#badge-template').content.cloneNode(true);
+ if(label){const card=fragment.querySelector('.merit');card.firstElementChild.textContent=label.toUpperCase();card.setAttribute('aria-label',label+' badge with the Deering crest');}
+ return fragment;
+}
+function expeditionTiles(){
+ for(const id of ['#expedition-menu','#expedition-index']){
+  const el=q(id);el.replaceChildren();
+  for(const w of [{slug:'learn',title:'Ocean Explorer',subtitle:'Salt water, sea creatures, and the five oceans.',icon:'🐋',theme:'ocean'},...worlds]){
+   const a=link(w.title,'#'+w.slug,'tile expedition-tile '+w.theme);
+   const title=n('strong','',w.title), theme=n('span','kicker dark',w.icon+'  FIELD GUIDE'), sub=n('small','',w.subtitle);
+   a.replaceChildren(theme,title,sub);el.append(a);
+  }
+ }
+}
+function worldPage(w){
+ const el=q('#expedition');el.replaceChildren();head(el,'DEERING EXPEDITIONS',w.title);
+ el.append(n('p','intro',w.ask),n('p','',w.subtitle));
+ const grid=n('div','chapter-grid');w.chapters.forEach((c,i)=>{
+  const a=link(c.title,'#'+c.slug,'tile chapter-tile '+w.theme);
+  a.replaceChildren(n('span','kicker dark','CHAPTER '+(i+1)+(finished.has(c.slug)?' • STAMP EARNED':'')),n('strong','',c.title),n('small','',c.subtitle));grid.append(a);
+ });el.append(grid);
+ const stamps=w.chapters.filter(c=>finished.has(c.slug)).length; const goals=n('aside','print-panel trail-pass'),words=n('div','');
+ words.append(n('p','kicker dark','FIELD PASS'),n('h2','',w.badge),n('p','',stamps+' of 3 chapter stamps this visit.'));
+ goals.append(words,link('Printable field notes','#print-'+w.slug,'btn ink'));el.append(goals);
+ if(stamps===3)el.append(badge(w.badge));el.append(link('All expeditions','#expeditions','trail-back'));
+}
+function printWorld(w){
+ const el=q('#field-print');el.replaceChildren();head(el,'PRINTABLE FIELD NOTES',w.title);
+ el.append(n('p','',w.ask),n('p','field-name','Explorer: ________________________________'));
+ const list=n('div','paper-chapters');
+ for(const c of w.chapters){
+  const part=n('section','paper-chapter');part.append(n('h2','',c.title),n('p','','Field test: '+c.tryIt),n('p','draw-line','What did you notice? Draw or write it here.'));
+  list.append(part);
+ }
+ const actions=n('div','actions no-print');actions.append(button('Print or save as PDF',()=>window.print()),link('Back to the expedition','#'+w.slug,'btn light'));el.append(list,actions);
+}
+function chapter(c){
+ const el=q('#chapter');el.replaceChildren();const w=getWorld(c);
+ head(el,'CHAPTER '+(c.chapterNumber??(chapters.indexOf(c)+2))+' • '+(w?.title??c.subtitle).toUpperCase(),c.title);
+ const card=n('div','lesson-body');card.append(n('p','kicker dark','ASK'),n('p','intro',c.ask));
+ const labels=c.visualLabels??(c.slug==='water'?['Sunlight • bright','Twilight • dim','Midnight • no sunlight']:c.slug==='map'?['Pacific','Atlantic','Indian','Arctic','Southern']:[]);
+ if(labels.length){const key=n('ul','field-key '+c.slug);key.setAttribute('aria-label',c.slug==='water'?'Light zones from shallow to deep':c.slug==='map'?'The five ocean regions':'Clues in this chapter');labels.forEach(label=>key.append(n('li','',label)));card.append(key);}
+ card.append(n('p','kicker dark lesson-tag','SPOT'));
+ c.facts.forEach(([title,copy])=>card.append(n('h3','',title),n('p','',copy)));
+ card.append(n('p','kicker dark lesson-tag','TRY'),n('p','clue',c.tryIt));
+ const sources=n('details','source-list');sources.append(n('summary','','Read more with a grown-up'));
+ for(const [label,url] of c.sources)sources.append(link(label,url,''));
+ card.append(sources);el.append(card);const actions=n('div','actions');actions.append(link('Play 5 questions','#quiz-'+c.slug),link('All chapters',chapterListHref(c),'btn light'));el.append(actions);
+}
+function route(focus=true){let route=location.hash.slice(1),target='home';if(route==='main')return;if(['learn','creatures','expeditions'].includes(route))target=route;const world=worlds.find(w=>w.slug===route);if(world){target='expedition';worldPage(world);}const toPrint=worlds.find(w=>'print-'+w.slug===route);if(toPrint){target='field-print';printWorld(toPrint);}const chapterData=chapters.find(c=>c.slug===route);if(chapterData){target='chapter';chapter(chapterData);}const slug=route==='quiz'&&creatureBank.length?'creatures':chapters.find(c=>'quiz-'+c.slug===route)?.slug;if(slug){target='quiz';useBank(slug);quiz();}const m=route.match(/^lesson-([1-5])$/);if(m&&lessons.length){target='lesson';lesson(Number(m[1])-1);}for(const el of document.querySelectorAll('.screen'))el.hidden=el.id!==target;if(focus){document.querySelector('#'+target+' h1')?.focus();window.scrollTo(0,0);}}
+expeditionTiles();
+route(false);
 window.addEventListener('hashchange',()=>route());
 fetch('discovery.json').then(r=>{if(!r.ok)throw new Error('No lessons');return r.json()}).then(data=>{lessons=data;creatureBank=data.flatMap((l,i)=>l.q.map(item=>[...item,i]));tiles();route(false)}).catch(()=>{if(startError)return;startError=true;q('#lesson-index').append(n('p','','The lessons didn’t load. Refresh to try again, or use the PDF below.'));});

@@ -52,3 +52,13 @@ details.field-plans{border-top:1px solid var(--line);padding-top:14px}details.fi
 @media(max-width:610px){.chapter-grid,.plan-grid{grid-template-columns:1fr}.chapter-tile{min-height:0}}
 
 .field-key{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 21px}.field-key li{border-radius:8px;padding:.42rem .7rem;background:#d7ebdf;color:#173732;font-weight:700;font-size:.92rem}.field-key.water li:nth-child(2){background:#42728a;color:#fff}.field-key.water li:nth-child(3){background:#102b3d;color:#fff}
+
+.expedition-picker{margin:0 0 36px}.expedition-picker+.trail-head{border-top:1px solid var(--line);padding-top:20px}
+.expedition-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 24px}
+.expedition-tile{min-height:129px;padding:16px}.expedition-tile span.kicker{font-size:.75rem}.expedition-tile strong{display:block;font:700 1.26rem/1.1 Georgia,serif}.expedition-tile small{display:block;margin-top:.5rem;font-weight:500;font-size:.89rem;color:var(--muted);line-height:1.4}
+.tile.land{border-bottom-color:#986238}.tile.river{border-bottom-color:#346c85}.tile.skills{border-bottom-color:#4f6442}
+.lesson-tag{margin-top:22px}.lesson-body .lesson-tag+h3{margin-top:6px}.lesson-body .lesson-tag+.clue{margin-top:6px}
+.trail-back{display:inline-block;font-weight:750;margin-top:16px}.paper-chapters{margin:20px 0}.paper-chapter{border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0;background:var(--ivory);break-inside:avoid}.paper-chapter h2{font-size:1.36rem;margin-bottom:6px}.draw-line{font-size:.91rem;min-height:85px;padding-top:8px;border-bottom:1px solid var(--line);color:var(--muted)}.field-name{margin-top:1rem}
+@media(max-width:800px){.expedition-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:350px){.expedition-grid{grid-template-columns:1fr;}}
+@media print{body{background:white;color:black;font-size:11pt}.mast,footer,.skip,#ask-ruckus,.no-print{display:none!important}.shell{width:100%;max-width:none}.inner{min-height:0;padding:0}h1{font-size:28pt!important}.paper-chapter{background:white;box-shadow:none;padding:10px}.draw-line{min-height:70px}}

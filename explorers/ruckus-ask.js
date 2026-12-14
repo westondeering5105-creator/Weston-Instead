@@ -174,13 +174,14 @@ const notes=[
 ];
 const fallback="That’s outside my field notes. If you’re curious about it, ask Dad or another grown-up you trust. Want to pick an explorer question instead?";
 const normalize=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim().replace(/^(please|hey ruckus|ruckus) /,'').replace(/ please$/,'');
+const extended=(window.fieldExpeditions||[]).flatMap(w=>w.chapters.map(c=>[c.ask,[],c.facts.map(f=>f[1]).join(' ')]));notes.push(...extended);
 const rules=notes.map(([,patterns,answer])=>[patterns.map(p=>new RegExp('^(?:'+p+')$')),answer]);
 const answer=s=>{const k=normalize(s);return rules.find(([ps])=>ps.some(p=>p.test(k)))?.[1]??notes.find(([prompt])=>normalize(prompt)===k)?.[2]??fallback;};
 const root=document.getElementById('ask-ruckus');
 if(!root)return;
 root.hidden=false;
 const trigger=root.querySelector('.ruckus-trigger'),panel=root.querySelector('.ruckus-panel'),closer=root.querySelector('.ruckus-close'),input=root.querySelector('input'),form=root.querySelector('form'),out=root.querySelector('.ruckus-answer'),quick=root.querySelector('.ruckus-prompts');
-const greeting="Hey, explorer! I can answer questions from my ocean field notes. Try one below, or type your own.";
+const greeting="Hey, explorer! I can answer questions from the expedition field notes. Try one below, or type your own.";
 function showText(text){out.replaceChildren();const p=document.createElement('p');p.textContent=text;out.append(p);}
 function show(isOpen,returnFocus=true){panel.hidden=!isOpen;trigger.setAttribute('aria-expanded',String(isOpen));if(isOpen){closer.focus({preventScroll:true});}else{input.value='';showText(greeting);if(returnFocus)trigger.focus();}}
 trigger.addEventListener('click',()=>show(panel.hidden));
@@ -188,7 +189,7 @@ closer.addEventListener('click',()=>show(false));
 root.addEventListener('keydown',event=>{if(event.key==='Escape'&&!panel.hidden){event.preventDefault();show(false);}});
 form.addEventListener('submit',event=>{event.preventDefault();const k=input.value.trim();if(!k)return;input.value='';showText(answer(k));});
 function refreshPrompts(){
- const hash=location.hash, ids=/(map)/.test(hash)?[5,6,8]:/(water)/.test(hash)?[0,2,3]:/(creatures|lesson-|#quiz$)/.test(hash)?[9,14,15]:[0,5,9];
+ const hash=location.hash;const w=(window.fieldExpeditions||[]).find(w=>hash==='#'+w.slug||hash==='#print-'+w.slug||w.chapters.some(c=>hash==='#'+c.slug||hash==='#quiz-'+c.slug));const ids=w?w.chapters.map(c=>notes.findIndex(x=>x[0]===c.ask)).filter(i=>i>=0):/(map)/.test(hash)?[5,6,8]:/(water)/.test(hash)?[0,2,3]:/(creatures|lesson-|#quiz$)/.test(hash)?[9,14,15]:[0,5,9];
  quick.replaceChildren();for(const id of ids){const b=document.createElement('button');b.type='button';b.textContent=notes[id][0];b.addEventListener('click',()=>showText(notes[id][2]));quick.append(b);}
 }
 refreshPrompts();window.addEventListener('hashchange',()=>{if(!panel.hidden)show(false,false);refreshPrompts();});
