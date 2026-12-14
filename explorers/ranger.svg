@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img" aria-labelledby="title">
-<title id="title">Ranger Ripple, a raccoon wearing an explorer hat and gold neckerchief</title>
+<title id="title">Ruckus, the Raccoon Ranger, wearing a field hat, neckerchief, and compass</title>
 <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#9bc8bf" stroke-opacity=".15"/></pattern></defs>
 <circle cx="200" cy="174" r="157" fill="#193d51" stroke="#9bc8bf" stroke-width="1"/><circle cx="200" cy="174" r="157" fill="url(#grid)"/>
 <g stroke="#9bc8bf" fill="none" opacity=".65"><circle cx="94" cy="165" r="8"/><circle cx="76" cy="147" r="4"/><circle cx="313" cy="133" r="9"/><circle cx="326" cy="109" r="5"/><path d="M77 243q24-13 48 0t48 0m104-41q19-15 41 0"/></g>
@@ -18,4 +18,4 @@
 <path d="M140 109q54 8 115-1l6 15H134z" fill="#725637"/>
 <path d="M79 124q11-18 54-13 65 18 127 0 45-5 57 12-1 26-119 28-118-1-119-27z" fill="#cfaa6a"/>
 </g><path d="m196 70 3 10 11 3-11 3-3 11-3-11-10-3 10-3z" fill="#fff0bf"/>
-</svg>
+<g transform="translate(252 295) rotate(13)" stroke="#172a34" stroke-width="2"><path d="M0-15v-7" stroke="#ddb775"/><circle r="16" fill="#d7aa60"/><circle r="11.5" fill="#f8e5b6"/><path d="m-4 5 7-11 1 12z" fill="#9d4d3b" stroke-width="1"/></g></svg>

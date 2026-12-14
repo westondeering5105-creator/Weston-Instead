@@ -45,3 +45,10 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}.foo
 
 .hero figure{position:relative}.peek-badge{position:absolute;right:2%;bottom:12%;width:64px;height:70px;display:grid;place-content:center;justify-items:center;gap:1px;background:#112a3c;border:4px double var(--gold);border-radius:45% 45% 40% 40%;color:var(--gold);font-size:.64rem;line-height:1}.peek-badge img{width:30px;height:38px;object-fit:contain;border-radius:5px}
 @media(max-width:530px){.peek-badge{width:46px;height:54px;right:0;bottom:15%}.peek-badge img{width:22px;height:28px}}
+
+.chapter-grid,.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0 24px}.chapter-tile{padding:19px}.chapter-tile span.kicker{font-size:.78rem}.chapter-tile strong,.plan-grid h3{font-family:Georgia,serif;font-size:1.26rem}.chapter-tile small{display:block;margin-top:.5rem;font-weight:500;font-size:.92rem;color:var(--muted);line-height:1.4}
+.field-plans{margin-top:28px}.field-plans h2{margin:.3rem 0 .55rem}.plan-grid>div{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--ivory)}.plan-grid p{margin-top:.4rem;font-size:.96rem}
+details.field-plans{border-top:1px solid var(--line);padding-top:14px}details.field-plans summary{font-weight:800;cursor:pointer}details.field-plans p{margin-top:.65rem}.kit-line{font-size:.67rem;letter-spacing:.10em;color:#b9dbd0;margin-top:.3rem}.lesson-body h3{margin-top:1.4rem;margin-bottom:.35rem;font-size:1.27rem}.source-list{margin-top:1.25rem;color:var(--muted);font-size:.95rem}.source-list summary{cursor:pointer;font-weight:750}.source-list a{display:block;margin-top:.35rem}
+@media(max-width:610px){.chapter-grid,.plan-grid{grid-template-columns:1fr}.chapter-tile{min-height:0}}
+
+.field-key{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 21px}.field-key li{border-radius:8px;padding:.42rem .7rem;background:#d7ebdf;color:#173732;font-weight:700;font-size:.92rem}.field-key.water li:nth-child(2){background:#42728a;color:#fff}.field-key.water li:nth-child(3){background:#102b3d;color:#fff}
