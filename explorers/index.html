@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3d"><meta name="description" content="Meet Ruckus and explore ocean animals, ocean science, and the five oceans from Deering Explorers."><title>Ocean Explorer | Deering Explorers</title><link rel="stylesheet" href="style.css?v=2"><link rel="icon" href="ranger.svg" type="image/svg+xml"><script src="chapters.js" defer></script><script src="game.js?v=2" defer></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3d"><meta name="description" content="Meet Ruckus and explore ocean animals, ocean science, and the five oceans from Deering Explorers."><title>Ocean Explorer | Deering Explorers</title><link rel="stylesheet" href="style.css?v=2"><link rel="icon" href="ranger.svg" type="image/svg+xml"><script src="chapters.js" defer></script><script src="game.js?v=2" defer></script><link rel="stylesheet" href="ruckus-ask.css"><script src="ruckus-ask.js" defer></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="shell bar"><a class="wordmark" href="#home"><span aria-hidden="true">✦</span> Deering Explorers</a><nav aria-label="Expedition navigation"><a href="/"><span class="compact">Weston’s </span>Home</a><a href="#learn">Lessons</a><a href="#quiz">Play</a></nav></div></header>
@@ -26,4 +26,13 @@
 </main>
 <footer><div class="shell foot"><span>✦ &nbsp; DEERING EXPLORERS</span><span>Follow the clues. Stay curious.</span><a href="Ocean-Field-Guide.pdf" download>Field guide PDF</a></div></footer>
 <template id="badge-template"><div class="merit" aria-label="Ocean Explorer merit badge with the Deering crest"><div>OCEAN EXPLORER</div><img src="crest.webp" alt="Deering family crest" width="76" height="95"><div>✦ DEERING ✦</div></div></template>
+<aside hidden id="ask-ruckus" aria-label="Ask Ruckus">
+<section hidden class="ruckus-panel" role="region" id="ruckus-panel" aria-labelledby="ruckus-panel-title"><div class="ruckus-top"><h2 id="ruckus-panel-title">Ruckus’s Field Notes</h2><button type="button" class="ruckus-close" aria-label="Close Ask Ruckus">&times;</button></div>
+<p class="ruckus-note">Answers come from this field guide, not live AI. Questions aren’t sent or saved.</p>
+<div class="ruckus-answer" role="status" aria-live="polite" aria-atomic="true"></div>
+<div class="ruckus-prompts" aria-label="Questions to try"></div>
+<form autocomplete="off"><label for="ruckus-question">Ask about the ocean</label><div class="ruckus-form-row"><input id="ruckus-question" type="text" maxlength="120" placeholder="Is a whale shark a whale?" spellcheck="false" autocapitalize="sentences" enterkeyhint="send" required><button type="submit" class="btn ink">Ask</button></div><p class="ruckus-note">Stick to exploring. No names, addresses, or other private details.</p></form>
+</section>
+<button class="ruckus-trigger" type="button" aria-controls="ruckus-panel" aria-expanded="false"><img src="ranger.svg?v=2" width="34" height="34" alt="">Ask Ruckus</button>
+</aside>
 </body></html>
