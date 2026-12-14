@@ -1,0 +1,22 @@
+'use strict';
+let lessons=[], bank=[], game={i:0,score:0,answered:false}, startError=false;
+const q=(s)=>document.querySelector(s);
+const n=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!=null)a.textContent=text;return a};
+function link(text,href,cls='btn ink'){const a=n('a',cls,text);a.href=href;return a}
+function button(text,cb,cls='btn ink'){const b=n('button',cls,text);b.type='button';b.addEventListener('click',cb);return b}
+function head(el,label,title){el.append(n('p','kicker dark',label));const h=n('h1','',title);h.tabIndex=-1;el.append(h);}
+function tiles(){for(const id of ['#lesson-links','#lesson-index']){const dest=q(id);dest.replaceChildren();lessons.forEach((l,i)=>{const a=link(l.title,'#lesson-'+(i+1),'tile');const icon=n('span','',l.icon);icon.setAttribute('aria-hidden','true');a.prepend(icon);dest.append(a);});}}
+function lesson(i){const el=q('#lesson'),l=lessons[i];el.replaceChildren();head(el,'DIVE STOP '+(i+1)+' OF 5',l.title);const card=n('div','lesson-body');card.append(n('p','intro',l.intro));const ul=n('ul','facts');l.facts.forEach(f=>ul.append(n('li','',f)));card.append(ul,n('p','clue','Try it: '+l.challenge));el.append(card);const actions=n('div','actions');actions.append(i===4?link('Play ocean trivia','#quiz'):link('Next discovery','#lesson-'+(i+2)),i===0?link('All discoveries','#learn','btn light'):link('Previous discovery','#lesson-'+i,'btn light'));el.append(actions);}
+function restart(){game={i:0,score:0,answered:false};quiz(true);}
+function quiz(focus=false){const el=q('#quiz');el.replaceChildren();
+ if(game.i>=bank.length){head(el,'MISSION COMPLETE','Badge earned!');const card=n('div','quiz-card');card.append(q('#badge-template').content.cloneNode(true),n('p','intro','You found '+game.score+' of '+bank.length+' answers.'),n('p','','That’s a full dive. Every answer you missed was another thing you learned.'));const row=n('div','actions');row.append(button('Play again',restart),link('Revisit the lessons','#learn','btn light'));card.append(row);el.append(card);}
+ else {const [prompt,...rest]=bank[game.i];const [a,b,c,correct,why,topic]=rest;head(el,'RANGER RIPPLE’S CHALLENGE','Ocean trivia');const status=n('div','progress');status.append(n('span','','Question '+(game.i+1)+' of '+bank.length),n('span','','Score: '+game.score));el.append(status);const tr=n('div','track'),bar=n('span');tr.setAttribute('aria-hidden','true');bar.style.width=(game.i/bank.length*100)+'%';tr.append(bar);el.append(tr);const card=n('div','quiz-card'),h=n('h2','',prompt),opts=n('div','answers'),fb=n('div','feedback'),go=n('div','actions');h.tabIndex=-1;fb.setAttribute('aria-live','polite');card.append(h,opts,fb,go);el.append(card);
+  function showAnswer(chosen){game.answered=true;game.chosen=chosen;[...opts.children].forEach((btn,index)=>{btn.disabled=true;if(index===correct){btn.classList.add('good');btn.textContent+=' ✓';}else if(index===chosen){btn.classList.add('miss');btn.textContent+=' ×';}});status.lastChild.textContent='Score: '+game.score;fb.replaceChildren(n('strong','',chosen===correct?'You got it!':'Good guess!'),n('span','',why));const next=button(game.i===bank.length-1?'See my badge':'Next question',()=>{game.i++;game.answered=false;quiz(true);});go.replaceChildren(next,link('Read this lesson','#lesson-'+(topic+1),'btn light'));return next;}
+  [a,b,c].forEach((label,idx)=>opts.append(button(label,()=>{if(game.answered)return;if(idx===correct)game.score++;showAnswer(idx).focus();},'btn option')));
+  if(game.answered)showAnswer(game.chosen);if(focus)h.focus();
+ }
+ if(focus&&game.i>=bank.length)el.querySelector('h1').focus();
+}
+function route(focus=true){let route=location.hash.slice(1),target='home';if(route==='learn')target='learn';if(route==='quiz'&&bank.length)target='quiz';const m=route.match(/^lesson-([1-5])$/);if(m&&lessons.length){target='lesson';lesson(Number(m[1])-1);}if(target==='quiz')quiz();for(const el of document.querySelectorAll('.screen'))el.hidden=el.id!==target;if(focus){document.querySelector('#'+target+' h1')?.focus();window.scrollTo(0,0);}}
+window.addEventListener('hashchange',()=>route());
+fetch('discovery.json').then(r=>{if(!r.ok)throw new Error('No lessons');return r.json()}).then(data=>{lessons=data;bank=data.flatMap((l,i)=>l.q.map(item=>[...item,i]));tiles();route(false)}).catch(()=>{if(startError)return;startError=true;q('#lesson-links').append(n('p','','The lessons didn’t load. Refresh to try again, or use the PDF below.'));});

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" role="img" aria-labelledby="title">
+<title id="title">Ranger Ripple, a raccoon wearing an explorer hat and gold neckerchief</title>
+<defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#9bc8bf" stroke-opacity=".15"/></pattern></defs>
+<circle cx="200" cy="174" r="157" fill="#193d51" stroke="#9bc8bf" stroke-width="1"/><circle cx="200" cy="174" r="157" fill="url(#grid)"/>
+<g stroke="#9bc8bf" fill="none" opacity=".65"><circle cx="94" cy="165" r="8"/><circle cx="76" cy="147" r="4"/><circle cx="313" cy="133" r="9"/><circle cx="326" cy="109" r="5"/><path d="M77 243q24-13 48 0t48 0m104-41q19-15 41 0"/></g>
+<g stroke="#101f2c" stroke-width="5" stroke-linejoin="round">
+<path d="M254 290q108-83 105-24-3 41-96 57" fill="#a9aaa3"/><path d="M316 254l12 21-8 24m24-55 14 20" fill="none" stroke-width="11"/>
+<path d="M115 284q25-42 81-44 62-1 89 44l18 36q-99 42-206 0z" fill="#5e8775"/>
+<path d="M143 264q49 26 107 0l-23 36-18-8-15 38-23-38-19 10z" fill="#d7aa60"/>
+<path d="M124 150q-39-30-25-66 28-11 53 34m115 30q40-31 25-65-31-9-50 37" fill="#9a9e99"/>
+<path d="M115 110q13-5 24 14m137-14q-15-4-22 14" fill="none" stroke="#e2ba98"/>
+<path d="M104 171q11-61 92-67 84 5 96 66 30 13 13 40-25 49-109 51-71 0-98-42-19-24 6-48z" fill="#a5a9a4"/>
+<path d="M100 185q19-29 49-32 30 0 48 30 19-30 48-30 30 3 50 32-12 28-44 32-35 4-54-17-21 21-55 17-31-4-42-32z" fill="#344451" stroke="none"/>
+<path d="M129 218q28-10 47-17 10-7 21-7 12 0 22 8 17 7 45 16-18 27-66 31-44-2-69-31z" fill="#e7ded0" stroke="none"/>
+<path d="M184 212q12-8 25 0-2 12-13 12-10-1-12-12z" fill="#142332" stroke="none"/><path d="M193 234q7 4 15-3" fill="none" stroke-width="3"/>
+<circle cx="149" cy="182" r="8" fill="#111e2c" stroke="none"/><circle cx="244" cy="182" r="8" fill="#111e2c" stroke="none"/><circle cx="151" cy="179" r="2.5" fill="#fff" stroke="none"/><circle cx="246" cy="179" r="2.5" fill="#fff" stroke="none"/>
+<path d="M134 120q19-20 27-55 6-25 23-27 9 1 13 13 5-13 15-13 18 2 23 27 7 35 25 55z" fill="#b88c53"/>
+<path d="M140 109q54 8 115-1l6 15H134z" fill="#725637"/>
+<path d="M79 124q11-18 54-13 65 18 127 0 45-5 57 12-1 26-119 28-118-1-119-27z" fill="#cfaa6a"/>
+</g><path d="m196 70 3 10 11 3-11 3-3 11-3-11-10-3 10-3z" fill="#fff0bf"/>
+</svg>
