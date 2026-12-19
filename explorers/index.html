@@ -1,26 +1,38 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3d"><meta name="description" content="Explore oceans, land, rivers and outdoor skills with Ruckus, the Raccoon Ranger."><title>Deering Explorers | Field Guide & Games</title><link rel="stylesheet" href="style.css?v=3"><link rel="icon" href="ranger.svg" type="image/svg+xml"><script src="chapters.js" defer></script><script src="field-expeditions.js" defer></script><link rel="stylesheet" href="pilot-approved.css"><script src="pilot.js" defer></script><link rel="stylesheet" href="field-visuals.css"><script src="field-visuals.js" defer></script><script src="explorer-game-v5.js" defer></script><link rel="stylesheet" href="ruckus-ask.css"><script src="ruckus-ask.js?v=2" defer></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3d"><meta name="description" content="Explore oceans, land, rivers and outdoor skills with Ruckus, the Raccoon Ranger."><title>Deering Explorers | Field Guide & Games</title><link rel="stylesheet" href="style.css?v=3"><link rel="icon" href="ranger.svg" type="image/svg+xml"><script src="chapters.js" defer></script><script src="field-expeditions.js" defer></script><link rel="stylesheet" href="pilot-approved.css"><script src="pilot.js" defer></script><link rel="stylesheet" href="field-visuals.css"><link rel="stylesheet" href="expedition-map-v6.css"><script src="field-visuals.js" defer></script><script src="explorer-game-v6.js" defer></script><link rel="stylesheet" href="ruckus-ask.css"><script src="ruckus-ask.js?v=2" defer></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast"><div class="shell bar"><a class="wordmark" href="#home"><img hidden class="pilot-crest" src="pilot-assets/approved-crest.webp" alt="Deering family crest" width="52" height="65"><span aria-hidden="true">✦</span> Deering Explorers</a><nav aria-label="Expedition navigation"><a href="/"><span class="compact">Weston’s </span>Home</a><a href="#expeditions">Expeditions</a><a href="#quiz">Play</a></nav></div></header>
+<header class="mast"><div class="shell bar"><a class="wordmark" href="#home"><img hidden class="pilot-crest" src="pilot-assets/approved-crest.webp" alt="Deering family crest" width="52" height="65"><span aria-hidden="true">✦</span> Deering Explorers</a><nav aria-label="Expedition navigation"><a href="/"><span class="compact">Weston’s </span>Home</a><a href="#expeditions">All trails</a><a href="#quiz">Play</a></nav></div></header>
 <main id="main" tabindex="-1"><nav class="ex-trail" hidden aria-label="Ocean navigation"></nav>
-<section id="home" class="screen">
-<div class="sea"><div class="shell hero"><div><div class="kicker"><span>✦</span> RUCKUS’S FIELD CLUB</div><h1 tabindex="-1">Deering<br>Explorers</h1><p class="lead">Follow Ruckus, the Raccoon Ranger, from the ocean floor to the desert trail. Pick an expedition, try a field test, and see what you can discover.</p><div class="actions"><a class="btn gold" href="#expeditions">Choose an expedition</a><a class="btn outline" href="#learn">Explore the ocean</a></div></div><figure><img width="400" height="360" src="ranger.svg?v=2" alt="Ruckus, the Raccoon Ranger, a raccoon in a ranger hat and gold neckerchief"><figcaption>RUCKUS <span>•</span> THE RACCOON RANGER</figcaption><p class="kit-line">FIELD KIT: HAT · COMPASS · CREST PATCH</p><div class="peek-badge" aria-label="Ocean Explorer badge"><img src="crest.webp" alt="Deering family crest" width="33" height="41"><span>✦</span></div></figure></div></div>
-<div class="shell trail"><section class="field-plans expedition-picker" aria-labelledby="expedition-title"><div class="kicker dark">THE EXPEDITION MAP</div><h2 id="expedition-title">Pick your next trail</h2><p>Read a chapter, try a field test, and collect a badge.</p><div class="expedition-grid" id="expedition-menu"></div></section><div class="trail-head"><div><div class="kicker dark">THE DIVE MAP</div><h2>One ocean, three chapters</h2></div><p>Read, try, and play at your own pace.</p></div><div class="chapter-grid">
-<a class="tile chapter-tile" href="#creatures"><span class="kicker dark">CHAPTER 1</span><strong>What lives in the ocean?</strong><small>Five creature stops, 25 questions, and a field guide.</small></a>
-<a class="tile chapter-tile" href="#water"><span class="kicker dark">CHAPTER 2</span><strong>How does ocean water work?</strong><small>Follow the water, from salt to the deep and the currents.</small></a>
-<a class="tile chapter-tile" href="#map"><span class="kicker dark">CHAPTER 3</span><strong>Where are the oceans and seas?</strong><small>Find five oceans and learn how to spot a sea.</small></a>
-</div><noscript><p>Turn on JavaScript for the games or grab the field guide below.</p></noscript>
-<aside class="print-panel"><div><div class="kicker dark">TAKE IT OFFLINE</div><h2>Ocean Field Guide</h2><p>The animal chart, a quick quiz, and room to draw your own creature.</p></div><a class="btn ink" href="Ocean-Field-Guide.pdf" download>Download the PDF</a></aside>
 
-<details class="field-plans"><summary>How a Deering expedition works</summary><p><strong>Ask it.</strong> Start with one big question. <strong>Spot it.</strong> Find a few clues. <strong>Try it.</strong> Do one simple activity. <strong>Play it.</strong> Check what you learned and collect a crest badge. A book, show, or field trip can be an optional extra.</p></details></div>
+<section id="home" class="screen ranger-hub">
+<div class="shell hub-shell">
+  <div class="hub-intro">
+    <img class="hub-crest" src="pilot-assets/approved-crest.webp" width="46" height="58" alt="">
+    <p class="kicker dark">RUCKUS’S FIELD CLUB</p>
+    <h1 tabindex="-1">Deering Explorers</h1>
+    <p>Pick a place on the map. See what lives there, try something, and earn a badge.</p>
+  </div>
+  <nav class="hub-map" aria-label="Expedition map">
+    <img class="hub-map-art" src="field-art/expedition-map.webp" width="1440" height="960" alt="">
+    <a class="hub-pin hub-ocean ex-press" href="#learn"><img src="field-art/whale.webp" alt="" width="40" height="40"><span>Ocean<br class="hub-break"> Explorer</span></a>
+    <a class="hub-pin hub-land ex-press" href="#land"><img src="field-art/land.webp" alt="" width="40" height="40"><span>Explore<br class="hub-break"> the Land</span></a>
+    <a class="hub-pin hub-river ex-press" href="#rivers"><img src="field-art/current.webp" alt="" width="40" height="40"><span>Follow<br class="hub-break"> the Water</span></a>
+    <a class="hub-pin hub-skills ex-press" href="#skills"><img src="field-art/compass.webp" alt="" width="40" height="40"><span>Outdoor<br class="hub-break"> Skills</span></a>
+  </nav>
+  <aside class="hub-station" aria-labelledby="ranger-station-title">
+    <img src="ranger.svg?v=2" alt="" width="100" height="90">
+    <div><p class="kicker dark">RANGER STATION</p><h2 id="ranger-station-title">Got a question?</h2><p>Ruckus has field notes to share.</p></div>
+    <button class="btn ink ex-press hub-ask" type="button">Ask Ruckus</button>
+  </aside>
+</div>
 </section>
 <section id="learn" class="screen shell inner" hidden><p class="kicker dark">THE DIVE MAP</p><h1 tabindex="-1">Choose a chapter</h1><p>Go in order or follow whatever makes you curious.</p><div class="chapter-grid">
 <a class="tile chapter-tile" href="#creatures"><span class="kicker dark">CHAPTER 1</span><strong>What lives in the ocean?</strong><small>Five creature stops, 25 questions, and a field guide.</small></a>
 <a class="tile chapter-tile" href="#water"><span class="kicker dark">CHAPTER 2</span><strong>How does ocean water work?</strong><small>Follow the water, from salt to the deep and the currents.</small></a>
 <a class="tile chapter-tile" href="#map"><span class="kicker dark">CHAPTER 3</span><strong>Where are the oceans and seas?</strong><small>Find five oceans and learn how to spot a sea.</small></a>
-</div></section>
+</div><div class="actions"><a class="btn light" href="Ocean-Field-Guide.pdf" download>Download the Ocean Field Guide</a></div></section>
 <section id="creatures" class="screen shell inner" hidden><p class="kicker dark">CHAPTER 1 • WHAT LIVES IN THE OCEAN?</p><h1 tabindex="-1">Meet the ocean creatures</h1><p>Start with one big question: What makes a fish a fish?</p><div class="tiles" id="lesson-index"></div><div class="actions"><a class="btn ink" href="#quiz">Play all 25 questions</a><a class="btn light" href="Ocean-Field-Guide.pdf" download>Get the field guide</a><a class="btn light" href="#learn">All chapters</a></div></section>
-<section id="expeditions" class="screen shell inner" hidden><p class="kicker dark">RUCKUS’S FIELD CLUB</p><h1 tabindex="-1">Choose an expedition</h1><p>Each trail has three chapters. The ocean is still right where you left it.</p><div class="expedition-grid" id="expedition-index"></div></section><section id="expedition" class="screen shell inner" hidden></section><section id="field-print" class="screen shell inner" hidden></section>
+<section id="expedition" class="screen shell inner" hidden></section><section id="field-print" class="screen shell inner" hidden></section>
 <section id="chapter" class="screen shell inner" hidden></section>
 <section id="lesson" class="screen shell inner" hidden></section>
 <section id="quiz" class="screen shell inner game" hidden></section>

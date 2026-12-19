@@ -1,0 +1,39 @@
+.ranger-hub{background:radial-gradient(ellipse at 50% 12%,#fff4d8 0,transparent 65%),#f2e8d2;padding:clamp(20px,4vw,45px) 0 30px;color:#102e3a}
+.hub-shell{max-width:990px}
+.hub-intro{text-align:center;margin:0 auto clamp(16px,3vw,27px);max-width:690px}
+.hub-intro h1{margin:.15em 0 .19em;font-size:clamp(2.5rem,7vw,4.65rem);line-height:.98}
+.hub-intro>p:last-child{max-width:34rem;margin:.55em auto 0;color:#36545c;font-weight:650;font-size:clamp(.95rem,2vw,1.13rem)}
+.hub-crest{display:block;margin:0 auto 8px;object-fit:contain;width:40px;height:50px}
+.hub-map{position:relative;isolation:isolate;overflow:hidden;min-width:0;aspect-ratio:1.5;border:2px solid #7a5c34;border-radius:19px;background:#217684;box-shadow:0 5px 0 #9d7b4d3d,0 11px 26px #64512b26}
+.hub-map-art{width:100%;height:100%;position:absolute;inset:0;object-fit:fill}
+.hub-map:after{content:"";position:absolute;inset:5px 5px 5px;border:1px solid #fff1ca99;border-radius:13px;pointer-events:none;z-index:-1}
+.hub-pin{--pin:#145262;--pin-shadow:#0d3845;position:absolute;display:inline-flex;align-items:center;gap:8px;min-height:52px;max-width:46%;padding:5px 12px 5px 5px;background:var(--pin);color:#fff8e9;border:2px solid #fff1c9;border-radius:14px;box-shadow:0 4px 0 var(--pin-shadow),0 6px 15px #0c2732a6;font-size:clamp(.78rem,2.1vw,1.22rem);font-weight:850;text-decoration:none;line-height:1.08}
+.hub-pin img{border-radius:8px;flex:none;width:clamp(24px,6vw,42px);height:auto;aspect-ratio:1;object-fit:cover}
+.hub-ocean{left:7%;top:44%;--pin:#15495f;--pin-shadow:#102c40}
+.hub-land{right:7%;top:21%;--pin:#763a22;--pin-shadow:#49271e}
+.hub-river{right:12%;top:50%;--pin:#175163;--pin-shadow:#113240}
+.hub-skills{right:6%;top:78%;--pin:#345840;--pin-shadow:#243e31}
+.hub-pin:focus-visible{outline:3px solid #f9ba54;outline-offset:4px}
+.hub-break{display:none}
+.hub-station{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(8px,2vw,22px);border:1px solid #baa079;background:#fff8e7;border-radius:16px;padding:10px clamp(10px,3vw,24px);margin:22px 0}
+.hub-station>img{width:clamp(54px,12vw,100px);height:auto}
+.hub-station h2,.hub-station p{margin:0}
+.hub-station h2{font-size:clamp(1.15rem,3.5vw,1.8rem)}
+.hub-station p:not(.kicker){font-size:.9rem;color:#34555a}
+.hub-station .hub-ask{white-space:nowrap;margin:0}
+@media(max-width:580px){
+ .hub-map{aspect-ratio:1.05}
+ .hub-pin{min-height:46px;gap:5px;padding-right:7px;border-radius:10px}
+ .hub-break{display:block}
+ .hub-land{top:15%;right:5%}.hub-ocean{left:5%;top:41%}.hub-river{right:8%;top:45%}.hub-skills{right:5%;top:74%}
+ .hub-station{grid-template-columns:auto 1fr}
+ .hub-station .hub-ask{grid-column:2;justify-self:start}
+}
+/* Place labels beside their landmarks instead of covering them. */
+.hub-ocean{top:57%}
+.hub-river{right:23%;top:51%}
+@media(max-width:580px){
+ .hub-map{aspect-ratio:1.24}
+ .hub-ocean{top:51%}
+ .hub-river{right:12%;top:47%}
+}
