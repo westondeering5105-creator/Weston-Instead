@@ -1,0 +1,9 @@
+/* New reading art, below the original tap-to-find scene. */
+#deering-pilot .reading article .pilot-reading-art{
+ display:block;width:clamp(86px,24%,150px);height:auto;aspect-ratio:1;
+ float:left;margin:0 16px 8px 0;object-fit:cover;border-radius:12px;
+}
+#deering-pilot .reading article:has(.pilot-reading-art){display:flow-root;overflow:visible}
+@media(max-width:550px){
+ #deering-pilot .reading article .pilot-reading-art{margin-right:10px;}
+}
