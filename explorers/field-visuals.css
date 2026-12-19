@@ -1,0 +1,43 @@
+/* Explorer field-guide illustrations and touch navigation. */
+.ex-trail{position:sticky;top:0;z-index:5;background:#f8edda;border:1px solid #cbb28f;border-radius:16px;max-width:1000px;margin:1rem auto .3rem;padding:.38rem;box-shadow:0 3px 10px #233c451a;display:flex;gap:.25rem;align-items:center;flex-wrap:wrap}
+.ex-trail[hidden]{display:none}
+.ex-trail a{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;padding:0 .58rem;border-radius:11px;color:#173b44;text-decoration:none;font-size:.86rem;font-weight:800;line-height:1.15}
+.ex-trail a:first-child{background:#173b44;color:#fff6e6}
+.ex-trail a:not(:first-child){background:#fff9ed}
+.ex-trail a[aria-current]{box-shadow:inset 0 -3px #ab6638}
+.ex-trail img{width:26px;height:26px;object-fit:cover;border-radius:7px}
+.ex-art{display:block;width:100%;aspect-ratio:1.55;object-fit:cover;border-radius:13px;border:1px solid #d4bc9a;background:#ecdfc4}
+.ex-hero-art{max-width:360px;max-height:205px;margin:0 0 1rem}
+.ex-fact{display:grid;grid-template-columns:clamp(88px,26%,164px) 1fr;gap:.9rem;align-items:start;padding:.9rem 0;border-top:1px dashed #b99e7d}
+.ex-fact h3,.ex-fact p{margin:0}.ex-fact h3+p{margin-top:.25rem}
+.ex-fact .ex-art{aspect-ratio:1}
+.ex-picture-clue{display:flex;align-items:flex-start;gap:.75rem}.ex-picture-clue img{width:62px;aspect-ratio:1;flex:none}
+.ex-stamp{display:inline-grid;place-items:center;vertical-align:middle;flex:none;width:1.6rem;height:1.6rem;background:#f4dfaf;border:1px solid #c19b62;color:#343b46;border-radius:50%;margin-right:.55rem;font:800 1rem/1 system-ui}
+.ex-tile-art{max-height:130px;margin-bottom:.45rem}
+#lesson-index .tile:has(.ex-art){display:flex;flex-direction:column;align-items:flex-start}
+.ex-press{transition:transform 160ms cubic-bezier(.2,.8,.3,1.45),box-shadow 150ms;touch-action:manipulation}
+.ex-press:active:not(:disabled),.ex-popping{transform:translateY(-2px) scale(1.027);box-shadow:0 5px 0 #94724b66}
+.ex-press:focus-visible,.ex-trail a:focus-visible{outline:3px solid #a85524;outline-offset:3px}
+@media(max-width:550px){.ex-trail{margin:.5rem .65rem .25rem;top:0}.ex-trail a{font-size:.76rem;padding:0 .35rem}.ex-trail img{width:20px;height:20px}.ex-fact{gap:.65rem}}
+@media(prefers-reduced-motion:reduce){.ex-press{transition:none!important}.ex-press:active:not(:disabled),.ex-popping{transform:none}}
+@media print{.ex-trail{display:none!important}}
+.ex-illustrated-list{list-style:none;padding-left:0}
+@media(max-width:550px){.ex-hero-art{max-width:245px;max-height:145px}}
+.ex-art{object-fit:contain;background:#f2dfbd}
+.ex-hero-art{width:auto;max-width:100%;aspect-ratio:1}
+.ex-trail img{object-fit:contain}
+#home .print-panel .ex-picture-clue{position:relative;padding-left:76px;display:block}
+#home .print-panel .ex-picture-clue img{position:absolute;left:0;top:0}
+.ex-art{height:auto}
+.ex-trail img{height:26px}
+@media(max-width:550px){.ex-trail img{height:20px}}
+/* Keep the map reachable on a small phone even with the field notes open. */
+@media(max-width:550px){
+  .mast .bar{flex-wrap:wrap;column-gap:10px;row-gap:3px;padding-block:8px}
+  .mast .bar nav{flex-wrap:wrap}
+  .ex-trail{z-index:31}
+  body:has(.ex-trail:not([hidden])) .ruckus-panel{
+    width:min(390px,calc(100dvw - 44px));
+    max-height:max(95px,min(530px,calc(100dvh - 242px)));
+  }
+}
