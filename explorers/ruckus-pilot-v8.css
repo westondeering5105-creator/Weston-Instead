@@ -1,0 +1,26 @@
+#deering-pilot .pilot-ranger{margin:1rem 0 1.15rem;color:#173447}
+#deering-pilot .ranger-tap{cursor:pointer;display:inline-flex;align-items:center;gap:.55rem;min-height:54px;padding:.22rem .95rem .22rem .4rem;border:1px solid #ab8e5f;border-radius:999px;background:#fffbef;color:#173447;font:inherit;text-align:left}
+#deering-pilot .ranger-tap strong,#deering-pilot .ranger-tap small{display:block;line-height:1.25}
+#deering-pilot .ranger-tap small{font-size:.79rem}
+#deering-pilot .ranger-face{flex:0 0 44px;width:44px;height:44px;background-image:url('ruckus-art/expressions.webp');background-size:200% 200%;background-position:left top;background-repeat:no-repeat;transition:transform .18s ease-out}
+#deering-pilot .ranger-face[data-mood=curious]{background-position:right top;transform:rotate(-4deg)}
+#deering-pilot .ranger-face[data-mood=delighted]{background-position:left bottom;transform:scale(1.10)}
+#deering-pilot .ranger-notebook{box-sizing:border-box;display:flex;align-items:center;gap:.9rem;max-width:36rem;padding:.8rem 1rem;background:#fffbef;border:1px solid #ab8e5f;border-radius:1rem;margin:.65rem 0 0}
+#deering-pilot .ranger-standing{display:block;width:clamp(56px,16vw,96px);height:auto;flex:none;object-fit:contain}
+#deering-pilot .ranger-note-content{min-width:0}
+#deering-pilot .ranger-line{font-size:1.03rem;font-weight:700;margin:.3rem 0}
+#deering-pilot .ranger-actions{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.38rem;align-items:center}
+#deering-pilot .ranger-actions :is(button,a){display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;min-height:44px;padding:.3rem .58rem;border-radius:.48rem;border:1px solid #ab8e5f;background:#fffdf5;font:inherit;font-size:.82rem;color:#173447;cursor:pointer}
+#deering-pilot .ranger-actions a{text-underline-offset:.15em}
+#deering-pilot .ranger-note{font-size:.9rem;margin:.55rem 0 0}
+#deering-pilot .ranger-note:empty{margin:0}
+#deering-pilot .pilot-ranger :focus-visible{outline:3px solid #1f5b80;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#deering-pilot .ranger-face{transition:none}}
+
+/* Same approved expression sheet everywhere Ask Ruckus appears. */
+.ruckus-button-avatar{width:34px;height:34px;flex:0 0 34px;display:block;border-radius:50%;background:#f8e5b9 url('ruckus-art/expressions.webp') no-repeat left top / 200% 200%}
+.ruckus-top{justify-content:flex-start;gap:.45rem}
+.ruckus-top .ruckus-close{margin-left:auto;flex:0 0 44px}
+.ruckus-trigger[aria-expanded=true] .ruckus-button-avatar{background-position:right top}
+.hub-station>img.hub-ranger-portrait{height:clamp(64px,10vw,104px);object-fit:contain}
+#quiz .ruckus-quiz-portrait{object-fit:contain}

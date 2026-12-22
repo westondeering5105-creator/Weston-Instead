@@ -28,10 +28,36 @@ window.renderDeeringNeighbors = (screen, chapter, world, backHref) => {
  const feedback=root.querySelector('.feedback');
  const replay=root.querySelector('.replay');
  let found=false;
+ const ranger=root.querySelector('.ranger-tap');
+ const face=ranger.querySelector('.ranger-face');
+ const notebook=root.querySelector('.ranger-notebook');
+ const note=notebook.querySelector('.ranger-note');
+ const line=notebook.querySelector('.ranger-line');
+ function rangerMood(mood){face.dataset.mood=mood;}
+ function showNotebook(open){
+  notebook.hidden=!open;
+  ranger.setAttribute('aria-expanded',String(open));
+  ranger.querySelector('small').textContent=open?'Close my field notebook':'Open my field notebook';
+  rangerMood(found?'delighted':open?'curious':'neutral');
+ }
+ ranger.addEventListener('click',()=>showNotebook(notebook.hidden));
+ root.querySelector('.pilot-ranger').addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&!notebook.hidden){event.preventDefault();showNotebook(false);ranger.focus();}
+ });
+ notebook.querySelector('[data-note="clue"]').addEventListener('click',()=>{
+  note.textContent='Look below the branches, where the tree shades the ground.';
+  rangerMood(found?'delighted':'curious');
+ });
+ notebook.querySelector('[data-note="fact"]').addEventListener('click',()=>{
+  note.textContent='A palo verde can be a nurse tree. Its shade helps a young saguaro stay cooler.';
+ });
  target.addEventListener('click',event=>{
   event.stopPropagation();
   if(found)return;
   found=true;
+  rangerMood('delighted');
+  line.textContent='You spotted it, explorer!';
+  note.textContent='';
   picture.classList.add('found');
   target.setAttribute('aria-pressed','true');
   feedback.textContent='You found it! The palo verde’s shade shelters the baby saguaro.';
@@ -42,6 +68,9 @@ window.renderDeeringNeighbors = (screen, chapter, world, backHref) => {
  });
  replay.addEventListener('click',()=>{
   found=false;
+  rangerMood(notebook.hidden?'neutral':'curious');
+  line.textContent='Hang on. Did you see that?';
+  note.textContent='';
   picture.classList.remove('found');
   target.setAttribute('aria-pressed','false');
   feedback.textContent='Can you spot the baby cactus? Tap it.';

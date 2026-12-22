@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3d"><meta name="description" content="Explore oceans, land, rivers and outdoor skills with Ruckus, the Raccoon Ranger."><title>Deering Explorers | Field Guide & Games</title><link rel="stylesheet" href="style.css?v=3"><link rel="icon" href="ranger.svg" type="image/svg+xml"><script src="chapters.js" defer></script><script src="field-expeditions.js" defer></script><link rel="stylesheet" href="pilot-approved.css"><script src="pilot.js" defer></script><link rel="stylesheet" href="field-visuals.css"><link rel="stylesheet" href="expedition-map-v6.css"><link rel="stylesheet" href="map-first-v7.css"><script src="field-visuals.js" defer></script><link rel="stylesheet" href="trail-art-v7.css"><script src="trail-art-v7.js" defer></script><script src="explorer-game-v7.js" defer></script><link rel="stylesheet" href="ruckus-ask.css"><script src="ruckus-ask.js?v=2" defer></script></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3d"><meta name="description" content="Explore oceans, land, rivers and outdoor skills with Ruckus, the Raccoon Ranger."><title>Deering Explorers | Field Guide & Games</title><link rel="stylesheet" href="style.css?v=3"><link rel="icon" href="ranger.svg" type="image/svg+xml"><script src="chapters.js" defer></script><script src="field-expeditions.js" defer></script><link rel="stylesheet" href="pilot-approved.css"><script src="pilot.js?v=8" defer></script><link rel="stylesheet" href="field-visuals.css"><link rel="stylesheet" href="expedition-map-v6.css"><link rel="stylesheet" href="map-first-v7.css"><script src="field-visuals.js" defer></script><link rel="stylesheet" href="trail-art-v7.css"><script src="trail-art-v7.js" defer></script><script src="explorer-game-v7.js?v=8" defer></script><link rel="stylesheet" href="ruckus-ask.css"><script src="ruckus-ask.js?v=2" defer></script><link rel="stylesheet" href="ruckus-pilot-v8.css"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="shell bar"><a class="wordmark" href="#home"><img hidden class="pilot-crest" src="pilot-assets/approved-crest.webp" alt="Deering family crest" width="52" height="65"><span aria-hidden="true">✦</span> Deering Explorers</a><nav aria-label="Expedition navigation"><a href="/"><span class="compact">Weston’s </span>Home</a><a href="#expeditions">All trails</a><a href="#quiz">Play</a></nav></div></header>
@@ -18,7 +18,7 @@
     <a class="hub-pin hub-skills ex-press" href="#skills"><img src="field-art/compass.webp" alt="" width="40" height="40"><span>Outdoor<br class="hub-break"> Skills</span></a>
   </nav>
   <aside class="hub-station" aria-labelledby="ranger-station-title">
-    <img src="ranger.svg?v=2" alt="" width="100" height="90">
+    <img src="ruckus-art/standing.webp" class="hub-ranger-portrait" alt="" width="100" height="90" loading="lazy">
     <div><p class="kicker dark">RANGER STATION</p><h2 id="ranger-station-title">Got a question?</h2><p>Ruckus has field notes to share.</p></div>
     <button class="btn ink ex-press hub-ask" type="button">Ask Ruckus</button>
   </aside>
@@ -46,6 +46,25 @@
   <nav class="trail" aria-label="In this chapter"><a href="#pilot-ask">Ask</a><a href="#pilot-spot">Spot</a><a href="#pilot-try">Try</a><a href="#pilot-play">Play</a></nav>
   <section class="ask" id="pilot-ask" aria-labelledby="pilot-question">
    <div class="ask-copy"><p class="section-label">01 / ASK</p><h2 id="pilot-question"></h2><p class="invitation" id="pilot-invitation">Can you spot the baby cactus? Tap it.</p></div>
+   <div class="pilot-ranger">
+    <button type="button" class="ranger-tap cursor-interaction" aria-expanded="false" aria-controls="pilot-notebook">
+     <span class="ranger-face" data-mood="neutral" aria-hidden="true"></span>
+     <span><strong>Ruckus</strong><small>Open my field notebook</small></span>
+    </button>
+    <section class="ranger-notebook" id="pilot-notebook" aria-label="Ruckus’s field notebook" hidden>
+     <img class="ranger-standing" src="ruckus-art/standing.webp" alt="" width="1024" height="1536" loading="lazy">
+     <div class="ranger-note-content">
+      <p class="section-label">RUCKUS’S FIELD NOTEBOOK</p>
+      <p class="ranger-line">Hang on. Did you see that?</p>
+      <div class="ranger-actions">
+       <button type="button" class="cursor-interaction" data-note="clue">Give me a clue</button>
+       <button type="button" class="cursor-interaction" data-note="fact">Tell me a fact</button>
+       <a href="#home">Back to the map</a>
+      </div>
+      <p class="ranger-note" role="status" aria-live="polite" aria-atomic="true"></p>
+     </div>
+    </section>
+   </div>
    <ul class="clues" aria-label="Clues in this chapter"></ul>
    <figure class="teaching-figure">
     <div class="picture cursor-interaction">
@@ -67,12 +86,12 @@
 </template>
 <template id="badge-template"><div class="merit" aria-label="Ocean Explorer merit badge with the Deering crest"><div>OCEAN EXPLORER</div><img src="crest.webp" alt="Deering family crest" width="76" height="95"><div>✦ DEERING ✦</div></div></template>
 <aside hidden id="ask-ruckus" aria-label="Ask Ruckus">
-<section hidden class="ruckus-panel" role="region" id="ruckus-panel" aria-labelledby="ruckus-panel-title"><div class="ruckus-top"><h2 id="ruckus-panel-title">Ruckus’s Field Notes</h2><button type="button" class="ruckus-close" aria-label="Close Ask Ruckus">&times;</button></div>
+<section hidden class="ruckus-panel" role="region" id="ruckus-panel" aria-labelledby="ruckus-panel-title"><div class="ruckus-top"><span class="ruckus-button-avatar" aria-hidden="true"></span><h2 id="ruckus-panel-title">Ruckus’s Field Notes</h2><button type="button" class="ruckus-close" aria-label="Close Ask Ruckus">&times;</button></div>
 <p class="ruckus-note">Answers come from this field guide, not live AI. Questions aren’t sent or saved.</p>
 <div class="ruckus-answer" role="status" aria-live="polite" aria-atomic="true"></div>
 <div class="ruckus-prompts" aria-label="Questions to try"></div>
 <form autocomplete="off"><label for="ruckus-question">Ask about exploring</label><div class="ruckus-form-row"><input id="ruckus-question" type="text" maxlength="120" placeholder="Is a whale shark a whale?" spellcheck="false" autocapitalize="sentences" enterkeyhint="send" required><button type="submit" class="btn ink">Ask</button></div><p class="ruckus-note">Stick to exploring. No names, addresses, or other private details.</p></form>
 </section>
-<button class="ruckus-trigger" type="button" aria-controls="ruckus-panel" aria-expanded="false"><img src="ranger.svg?v=2" width="34" height="34" alt="">Ask Ruckus</button>
+<button class="ruckus-trigger" type="button" aria-controls="ruckus-panel" aria-expanded="false"><span class="ruckus-button-avatar" aria-hidden="true"></span>Ask Ruckus</button>
 </aside>
 </body></html>
