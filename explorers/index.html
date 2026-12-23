@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3d"><meta name="description" content="Explore oceans, land, rivers and outdoor skills with Ruckus, the Raccoon Ranger."><title>Deering Explorers | Field Guide & Games</title><link rel="stylesheet" href="style.css?v=3"><link rel="icon" href="ranger.svg" type="image/svg+xml"><script src="chapters.js" defer></script><script src="field-expeditions.js" defer></script><link rel="stylesheet" href="pilot-approved.css"><script src="pilot.js?v=8" defer></script><link rel="stylesheet" href="field-visuals.css"><link rel="stylesheet" href="expedition-map-v6.css"><link rel="stylesheet" href="map-first-v7.css"><script src="field-visuals.js" defer></script><link rel="stylesheet" href="trail-art-v7.css"><script src="trail-art-v7.js" defer></script><script src="explorer-game-v7.js?v=8" defer></script><link rel="stylesheet" href="ruckus-ask.css"><script src="ruckus-ask.js?v=2" defer></script><link rel="stylesheet" href="ruckus-pilot-v8.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3d"><meta name="description" content="Explore oceans, land, rivers and outdoor skills with Ruckus, the Raccoon Ranger."><title>Deering Explorers | Field Guide & Games</title><link rel="stylesheet" href="style.css?v=3"><link rel="icon" href="ranger.svg" type="image/svg+xml"><script src="chapters.js" defer></script><script src="field-expeditions.js" defer></script><link rel="stylesheet" href="pilot-approved.css"><script src="pilot.js?v=8" defer></script><link rel="stylesheet" href="field-visuals.css"><link rel="stylesheet" href="expedition-map-v6.css"><link rel="stylesheet" href="map-first-v7.css"><script src="field-visuals.js" defer></script><link rel="stylesheet" href="trail-art-v7.css"><script src="trail-art-v7.js" defer></script><script src="explorer-game-v7.js?v=8" defer></script><link rel="stylesheet" href="ruckus-ask.css"><script src="ruckus-ask.js?v=2" defer></script><link rel="stylesheet" href="ruckus-pilot-v8.css"><link rel="stylesheet" href="puzzle/tide-pool.css"><script src="puzzle/tide-pool.js" defer></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="shell bar"><a class="wordmark" href="#home"><img hidden class="pilot-crest" src="pilot-assets/approved-crest.webp" alt="Deering family crest" width="52" height="65"><span aria-hidden="true">✦</span> Deering Explorers</a><nav aria-label="Expedition navigation"><a href="/"><span class="compact">Weston’s </span>Home</a><a href="#expeditions">All trails</a><a href="#quiz">Play</a></nav></div></header>
@@ -30,7 +30,27 @@
 <a class="tile chapter-tile" href="#water"><span class="kicker dark">CHAPTER 2</span><strong>How does ocean water work?</strong><small>Follow the water, from salt to the deep and the currents.</small></a>
 <a class="tile chapter-tile" href="#map"><span class="kicker dark">CHAPTER 3</span><strong>Where are the oceans and seas?</strong><small>Find five oceans and learn how to spot a sea.</small></a>
 </div><div class="actions"><a class="btn light" href="Ocean-Field-Guide.pdf" download>Download the Ocean Field Guide</a></div></section>
-<section id="creatures" class="screen shell inner" hidden><p class="kicker dark">CHAPTER 1 • WHAT LIVES IN THE OCEAN?</p><h1 tabindex="-1">Meet the ocean creatures</h1><p>Start with one big question: What makes a fish a fish?</p><div class="tiles" id="lesson-index"></div><div class="actions"><a class="btn ink" href="#quiz">Play all 25 questions</a><a class="btn light" href="Ocean-Field-Guide.pdf" download>Get the field guide</a><a class="btn light" href="#learn">All chapters</a></div></section>
+<section id="creatures" class="screen shell inner" hidden><p class="kicker dark">CHAPTER 1 • WHAT LIVES IN THE OCEAN?</p><h1 tabindex="-1">Meet the ocean creatures</h1><p>Start with one big question: What makes a fish a fish?</p><details class="tide-puzzle" id="tide-puzzle">
+  <summary class="tide-summary">
+    <img src="field-art/reef.webp" alt="" width="65" height="65">
+    <span><small>RUCKUS’S FIELD GAME</small><strong>Put the tide pool together</strong><span>Six pieces. No timer.</span></span>
+  </summary>
+  <div class="tide-body">
+    <p class="tide-help" id="tide-help">Tap a piece. Then tap where it goes.</p>
+    <div class="tide-layout">
+      <div><h2>The tide pool</h2><div class="tide-board" role="group" aria-label="Puzzle board" aria-describedby="tide-help"></div></div>
+      <div><h2>Your pieces</h2><div class="tide-tray" role="group" aria-label="Puzzle pieces"></div></div>
+    </div>
+    <p class="tide-message" data-tide-message role="status" aria-live="polite">0 of 6 pieces placed.</p>
+    <div class="tide-actions">
+      <button type="button" data-tide-hint aria-pressed="true">Hide picture clue</button>
+      <button type="button" data-tide-undo disabled>Undo</button>
+      <button type="button" data-tide-reset>Shuffle &amp; start over</button>
+    </div>
+    <aside class="tide-reward" hidden><img src="ruckus-art/standing.webp" width="62" height="88" alt=""><div><strong>Ruckus spotted two sea stars!</strong><p>Can you point to both? Sea stars aren’t fish. They don’t have fins.</p></div></aside>
+    <noscript><p>Turn on JavaScript to play. <a href="field-art/reef.webp">See the tide pool picture.</a></p></noscript>
+  </div>
+</details><div class="tiles" id="lesson-index"></div><div class="actions"><a class="btn ink" href="#quiz">Play all 25 questions</a><a class="btn light" href="Ocean-Field-Guide.pdf" download>Get the field guide</a><a class="btn light" href="#learn">All chapters</a></div></section>
 <section id="expedition" class="screen shell inner" hidden></section><section id="field-print" class="screen shell inner" hidden></section>
 <section id="chapter" class="screen shell inner" hidden></section>
 <section id="lesson" class="screen shell inner" hidden></section>

@@ -1,0 +1,33 @@
+.tide-puzzle{--tide-paper:#fff7e5;--tide-ink:#123b43;--tide-teal:#145b63;--tide-gold:#f4c972;margin:1.15rem 0;padding:.15rem;color:var(--tide-ink);background:var(--tide-paper);border:2px solid #557d78;border-radius:1rem;box-shadow:0 4px 0 #274e5227;max-width:50rem}
+.tide-summary{display:flex;align-items:center;gap:.85rem;cursor:pointer;padding:.65rem .85rem;list-style:none;min-height:70px;border-radius:.85rem;line-height:1.18}
+.tide-summary::-webkit-details-marker{display:none}
+.tide-summary img{width:65px;height:65px;flex:none;border-radius:.7rem}
+.tide-summary small,.tide-summary strong,.tide-summary span span{display:block}
+.tide-summary small{font-size:.7rem;letter-spacing:.13em;color:#355d5b;font-weight:850}
+.tide-summary strong{font:800 clamp(1.28rem,4vw,1.85rem)/1.08 Georgia,serif;margin:.15rem 0}
+.tide-summary span span{font-size:.9rem}
+.tide-summary::after{content:"+";margin-left:auto;background:#e6eee0;color:var(--tide-ink);height:35px;width:35px;display:grid;place-items:center;flex:none;border-radius:50%;font-size:1.4rem;font-weight:900}
+.tide-puzzle[open] .tide-summary::after{content:"−"}
+.tide-body{padding:0 clamp(.55rem,2vw,1rem) .9rem}
+.tide-help,.tide-message{font-weight:750;margin:.45rem 0 .65rem}
+.tide-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:clamp(.55rem,2vw,1rem)}
+.tide-layout h2{font:800 1rem/1.2 system-ui,sans-serif;margin:0 0 .4rem}
+.tide-board,.tide-tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;border-radius:.65rem;background:#234e52}
+.tide-puzzle button{font:inherit;cursor:pointer;touch-action:manipulation}
+.tide-slot,.tide-piece{position:relative;border:0;border-radius:.24rem;min-width:0;width:100%;min-height:44px;aspect-ratio:2/3;padding:0;background:#e7e0cb;isolation:isolate}
+.tide-slot::before,.tide-piece::before{content:"";position:absolute;inset:0;border-radius:inherit;background-image:url("../field-art/reef.webp");background-size:300% 200%;background-position:var(--piece-x) var(--piece-y);background-repeat:no-repeat;pointer-events:none}
+.tide-slot::before{opacity:.19}
+.tide-slot[data-filled]::before,.tide-piece::before{opacity:1}
+.tide-board[data-clue-off] .tide-slot:not([data-filled])::before{opacity:0}
+.tide-slot[data-filled]{background:#fff7e5}
+.tide-piece[aria-pressed="true"]{z-index:1;outline:3px solid var(--tide-gold);outline-offset:-3px}
+.tide-piece[data-used]{visibility:hidden}
+.tide-summary:focus-visible,.tide-puzzle button:focus-visible{outline:3px solid #ffe79a;outline-offset:-4px;box-shadow:0 0 0 2px #124a65;z-index:2}
+.tide-actions{display:flex;flex-wrap:wrap;gap:.35rem}
+.tide-actions button{min-height:44px;padding:.35rem .65rem;border:1px solid #497a76;border-radius:.55rem;background:#eef1e5;color:var(--tide-ink);font-weight:750}
+.tide-actions button:disabled{opacity:.45;cursor:default}
+.tide-reward:not([hidden]){display:flex;align-items:center;gap:.65rem;margin-top:.75rem;padding:.55rem;border-radius:.7rem;background:#e5edda}
+.tide-reward img{object-fit:contain;flex:none}
+.tide-reward p{margin:.25rem 0 0}
+@media(max-width:480px){.tide-summary img{width:51px;height:51px}.tide-summary{gap:.5rem;padding:.55rem}.tide-summary::after{height:28px;width:28px}.tide-actions{gap:.25rem}.tide-actions button{font-size:.87rem}}
+.tide-puzzle{scroll-margin-top:7rem}
