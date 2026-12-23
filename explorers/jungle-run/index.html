@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jungle Run | Deering Explorers</title>
+<title>Ruckus Run | Deering Explorers</title>
 <style>
 :root{color-scheme:light;--ink:#173e35;--cream:#fff7e6;--gold:#e9ac59;--muted:#4d6a5a}*{box-sizing:border-box}body{margin:0;background:#e9e5ce;color:var(--ink);font:1rem/1.35 system-ui,sans-serif;background-image:repeating-radial-gradient(ellipse at 5% -20%,transparent 0 20px,#91865919 21px 22px,transparent 23px 36px)}main{width:min(44rem,100%);margin:auto;padding:clamp(.55rem,2vw,1.05rem)}header{display:flex;align-items:end;justify-content:space-between;gap:.5rem;padding:.2rem .25rem .55rem}h1,h2,p{margin:0}h1{font:800 clamp(2.05rem,8vw,3.6rem)/.97 Georgia,serif;letter-spacing:-.045em}h2{font:800 clamp(1.5rem,5vw,2.2rem)/1.02 Georgia,serif}.label{font-size:.65rem;font-weight:800;letter-spacing:.16em;color:#4b6652}.stamp{font-size:.66rem;border:1px solid #85997b;border-radius:.35rem;padding:.22rem .4rem;white-space:nowrap;transform:rotate(-4deg);background:var(--cream);font-weight:800}.stage{border:2px solid var(--ink);border-radius:1rem;overflow:hidden;position:relative;background:#123c32}canvas{display:block;width:100%;height:auto;aspect-ratio: 1.6;background:#335b42}.hud{position:absolute;top:.5rem;left:.5rem;right:.5rem;display:flex;align-items:center;gap:.4rem;pointer-events:none}.pill{background:#fff7e6;color:#163e32;padding:.28rem .53rem;border-radius:99px;white-space:nowrap;font-weight:800;font-size:.83rem;border:1px solid #c1a16b}.meter{height:.45rem;border-radius:99px;background:#f2d9a96b;border:1px solid #ffe8b1;flex:1}.meter span{height:100%;display:block;width:0;background:#fcd786;border-radius:99px}.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:2.25rem .6rem .25rem;background:#0d322349}.overlay[hidden]{display:none}.card{max-width:30rem;border:2px solid #cf9e55;border-radius:1rem;background:var(--cream);padding:clamp(.65rem,4vw,1.3rem);text-align:center;display:grid;gap:.43rem;box-shadow:0 6px 23px #102e1e85}.card p{font-size:.9rem}.card .label{font-size:.65rem}button{font:800 1rem system-ui,sans-serif;min-height:46px;border-radius:.65rem;border:1px solid #1a493a;background:#fff8e9;color:#163e32;cursor:pointer;touch-action:manipulation}button:active{transform:translateY(1px)}button:focus-visible{outline:3px solid #d17a1b;outline-offset:2px}.primary{background:#174c3a;color:#fff8e9;padding:.45rem 1rem}.controls{display:grid;grid-template-columns:1fr 1.18fr 1fr auto;gap:.4rem;margin:.52rem 0 .25rem}.controls button{padding:.35rem .6rem}.controls #jump{background:#f4cb83}.controls #pause{min-width:45px;font-size:.82rem}.keyline{font-size:.74rem;color:var(--muted);text-align:center}.status{min-height:1.65rem;margin:.45rem 0 .12rem;color:#174c3a;font-weight:700;text-align:center;font-size:.87rem}footer{text-align:center;font-size:.73rem;color:#4a6250;margin:.32rem 0}.card #mode{font-size:.8rem;color:var(--muted)}@media(max-width:390px){.card{gap:.22rem}.card p{font-size:.8rem}.pill{font-size:.72rem}.controls button{padding:.22rem}.keyline{font-size:.68rem}}@media(prefers-reduced-motion:reduce){button:active{transform:none}}
 
@@ -16,10 +16,24 @@
 @media(min-width:500px) and (pointer:coarse){.thumbstick{flex-basis:142px;width:142px;height:142px;--knob:51px}}
 
 main{width:min(67rem,100%)}.game-grid{display:grid;grid-template-columns:minmax(0,1fr) 15rem;align-items:start;gap:1rem}.boards{background:#fff7e6;border:1px solid #b89c6d;border-radius:1rem;padding:1rem;box-shadow:0 3px 0 #a68b6535}.boards h2{font-size:1.5rem}.boards h3{font-size:.9rem;margin:.8rem 0 .2rem}.boards ol{padding-left:1.4rem;margin:.25rem 0;font-variant-numeric:tabular-nums}.boards li{padding:.2rem .08rem;font-size:.9rem}.boards li span{color:#456252;margin-left:.35rem;white-space:nowrap}.boards .small{font-size:.8rem;color:#4d6a5a;margin-top:.55rem}.boards .empty{font-size:.87rem;color:#4d6a5a}.lap-note{min-height:1.35rem;text-align:center;font-size:.84rem;font-weight:700;color:#335c47}.status{margin-top:.2rem}.board-inner{display:grid;gap:.45rem}@media(max-width:720px){.game-grid{grid-template-columns:1fr;gap:.45rem}.board-inner{grid-template-columns:1fr 1fr;gap:1rem}.boards{padding:.7rem}.boards h3{margin-top:.4rem}}@media(max-width:390px){.card p{line-height:1.15}.overlay{padding-top:1.8rem}}
-.map-return{margin:0 0 .45rem}.map-return a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;color:#173e35;font-weight:800;border-radius:.5rem}.map-return a:focus-visible{outline:3px solid #a8621d;outline-offset:2px}</style>
+.map-return{margin:0 0 .45rem}.map-return a{display:inline-flex;align-items:center;min-height:44px;padding:0 .6rem;color:#173e35;font-weight:800;border-radius:.5rem}.map-return a:focus-visible{outline:3px solid #a8621d;outline-offset:2px}
+.thumbstick{flex-basis:148px;width:148px;height:148px;--knob:54px}
+.thumbstick .direction{font-size:1.4rem}
+.stick-row{gap:.8rem}
+.stick-copy button{min-height:48px}
+.touch-pad{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:.5rem;margin:.25rem 0 .55rem}
+.touch-pad[hidden],.thumbstick[hidden]{display:none}
+.touch-pad button{min-height:62px;font-size:1.05rem;touch-action:none}
+.touch-pad [data-move="jump"]{background:#f4cb83}
+.keyline{font-size:.82rem}
+@media (orientation:landscape) and (any-pointer:coarse) and (max-height:850px){
+ .stage{display:grid;place-items:center}
+ canvas{max-height:49dvh;width:auto;max-width:100%}
+}
+</style>
 <main>
-<nav class="map-return" aria-label="Explorer navigation"><a href="../#home">Back to the Explorer Map</a></nav><header><div><p class="label">DEERING EXPLORERS · FIELD CLUB</p><h1>Jungle Run</h1></div><span class="stamp">THREE-LAP LOOP</span></header>
-<div class="game-grid"><div><section class="stage" aria-label="Jungle Run play area">
+<nav class="map-return" aria-label="Explorer navigation"><a href="../#home">Back to the Explorer Map</a></nav><header><div><p class="label">DEERING EXPLORERS · FIELD CLUB</p><h1>Ruckus Run</h1></div><span class="stamp">THREE-LAP LOOP</span></header>
+<div class="game-grid"><div><section class="stage" aria-label="Ruckus Run play area">
 <canvas id="field" width="640" height="400" aria-label="A three-lane jungle trail from behind the runner"></canvas>
 <div class="hud"><span class="pill" id="bag">Litter 0 / 24</span><span class="meter" aria-hidden="true"><span id="progress"></span></span><span class="pill" id="stageTag">Trailhead</span></div>
 <div class="overlay" id="overlay"><div class="card"><p class="label" id="eyebrow">RUCKUS THE RACCOON RANGER</p><h2 id="headline">Leave it better.</h2><p id="copy">You’re Ruckus! Take three laps, pick up litter, and jump over roots, rocks, and streams.</p><button class="primary" id="start" type="button">Start the trail</button><span id="mode">No lives to lose. Bumps just slow you down.</span></div></div>
@@ -28,9 +42,12 @@ main{width:min(67rem,100%)}.game-grid{display:grid;grid-template-columns:minmax(
  <div id="stick" class="thumbstick" role="group" tabindex="0" aria-label="Thumbstick" aria-describedby="stick-help keyboard-help">
   <span class="direction up" aria-hidden="true">↑</span><span class="direction left" aria-hidden="true">←</span><span class="direction right" aria-hidden="true">→</span><span id="knob" aria-hidden="true">✦</span>
  </div>
- <div class="stick-copy"><p class="label">TRAIL CONTROLS</p><p id="stick-help"><strong>Keep your thumb here.</strong><br>Left or right to steer. Up to jump.</p><button id="pause" aria-label="Pause" type="button">Pause</button></div>
+ <div class="stick-copy"><p class="label">TRAIL CONTROLS</p><p id="stick-help"><strong>Keep your thumb here.</strong><br>Left or right to steer. Up to jump.</p><button id="control-mode" type="button" aria-controls="tap-pad" aria-pressed="false">Use big buttons</button><button id="pause" aria-label="Pause" type="button">Pause</button></div>
 </div>
-<p class="keyline" id="keyboard-help">Computer: ← → to steer · ↑ to jump · P to pause</p>
+<div class="touch-pad" id="tap-pad" role="group" aria-label="Big game buttons" hidden>
+<button type="button" data-move="-1">Left</button><button type="button" data-move="jump">Jump</button><button type="button" data-move="1">Right</button>
+</div>
+<p class="keyline" id="keyboard-help">Keyboard: ← / → steer · ↑ or Space jump · P pause</p>
 <p class="status" id="status" role="status" aria-live="polite">Pick up what doesn’t belong on the trail.</p><p class="lap-note" id="lap-note">Fern Trail · Creek Bend · Sunset Loop</p></div><aside class="boards" aria-label="Personal trail scores"><p class="label">RUCKUS’S FIELD LOG</p><h2>Your runs</h2><div class="board-inner"><section><h3>Best three</h3><p class="empty" id="best-empty">Finish a run to set a record.</p><ol id="best"></ol></section><section><h3>Last three</h3><p class="empty" id="recent-empty">No finished runs yet.</p><ol id="recent"></ol></section></div><p class="small" id="save-note">Scores stay in this browser.</p></aside></div><footer>Field note: Only pick up real litter with a grown-up. Leave sharp things alone.</footer>
 </main>
 <script>
@@ -55,10 +72,10 @@ const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 function stickActions(state,dx,dy){
  const out=[];
  let next=state.side;
- if(dx>=17)next=1; else if(dx<=-17)next=-1; else if(Math.abs(dx)<=8)next=0;
+ if(dx>=11)next=1; else if(dx<=-11)next=-1; else if(Math.abs(dx)<=5)next=0;
  if(next!==state.side){state.side=next;if(next)out.push(next);}
- if(dy<=-17&&!state.up){state.up=true;out.push('jump');}
- else if(dy>=-8)state.up=false;
+ if(dy<=-11&&!state.up){state.up=true;out.push('jump');}
+ else if(dy>=-5)state.up=false;
  return out;
 }
 function dispatch(s,action){
@@ -70,14 +87,14 @@ function dispatch(s,action){
 function advance(s,dt,emit){
  if(s.mode!=='run')return;
  s.air=Math.max(0,s.air-dt); s.slow=Math.max(0,s.slow-dt);
- s.displayLane+=(s.lane-s.displayLane)*Math.min(1,dt*18);
+ s.displayLane+=(s.lane-s.displayLane)*Math.min(1,dt*24);
  const speed=(12+lapOf(s.distance)*1.4)*(s.slow>0?.53:1);
  s.time+=Math.min(dt,(FINISH-s.distance)/speed);
  s.distance+=speed*dt;
  while(s.passed<COURSE.length&&COURSE[s.passed][0]<=s.distance){
   const [,lane,type]=COURSE[s.passed++]; if(lane!==s.lane&&lane!==-2)continue;
   if(type==='litter'){if(s.air<.72&&s.air>.22)continue; s.score++;emit('collect',type);}
-  else if(s.air>.16&&s.air<.79)emit('jump',type);
+  else if(s.air>.09&&s.air<.87)emit('jump',type);
   else{s.bumps++;s.slow=.72;emit('bump',type);}
  }
  const nextLap=lapOf(s.distance);if(nextLap!==s.lap){s.lap=nextLap;emit('lap',nextLap);}
@@ -147,9 +164,19 @@ if(typeof document!=='undefined'){
   const [x,y,k]=proj(z,lane===-2?0:lane),f=.22+k*.8;
   ctx.save();ctx.translate(x,y);ctx.scale(f,f);
   if(type==='water'){
-   const w=(38+233*k)/f;path([[-w,-15],[w,-15],[w+12,17],[-w-12,17]],'#487c79');
-   path([[-w,-10],[w,-10],[w+9,13],[-w-9,13]],palette.water);
-   for(const i of [-.65,-.2,.28,.63])stroke([[i*w-13,2],[i*w+10,-2]],'#e0ffff',2.7);
+   const w=(38+233*k)/f;
+   const bank=[[-w-12,-14],[-w*.63,-21],[-w*.22,-17],[w*.24,-23],[w*.68,-16],[w+12,-19],[w+20,19],[w*.66,21],[w*.16,15],[-w*.24,22],[-w*.69,14],[-w-20,20]];
+   path(bank,'#795444');
+   path([[-w-9,-10],[-w*.62,-16],[-w*.2,-12],[w*.24,-18],[w*.68,-11],[w+9,-14],[w+16,13],[w*.66,16],[w*.16,10],[-w*.24,17],[-w*.69,9],[-w-16,15]],'#327b85');
+   path([[-w-8,-1],[-w*.63,-8],[-w*.22,-6],[w*.23,-12],[w*.67,-4],[w+9,-7],[w+14,9],[w*.65,12],[w*.17,6],[-w*.24,11],[-w*.69,5],[-w-14,10]],'#65c4bc');
+   stroke(bank.slice(0,6),'#e0ad7a',2.4);
+   for(let i=0;i<8;i++){
+    const x=((i+.5)/8*1.8-.9)*w;
+    const dy=reduced?0:Math.sin(s.distance*.24+i*1.7)*2;
+    stroke([[x-9,dy+(i%2?3:-4)],[x,dy+(i%2?2:-5)],[x+12,dy+(i%2?1:-4)]],i%3?'#d5fcdf':'#1d6d7d',1.8);
+    ellipse(x,15+(i%3)*2,3.8,1.8,i%2?'#d6ae82':'#4f5349');
+   }
+   for(const direction of [-1,1])for(let j=0;j<3;j++)stroke([[direction*(w+8+j*4),9],[direction*(w+9+j*5),-6-j*3]],'#3c6945',2);
   }else if(type==='litter'){
    ellipse(0,0,21,6,'#6c562b66');ellipse(0,-16,24,25,'#fff4ae5e');
    path([[-10,4],[-11,-14],[-6,-24],[5,-24],[9,-15],[10,4]],'#2b6863');
@@ -190,7 +217,7 @@ if(typeof document!=='undefined'){
  function setStatus(text){get('status').textContent=text;}
  function hud(){if(c.dataset.lane!==String(s.lane))c.dataset.lane=String(s.lane);const motion=s.air>0?'jumping':'grounded';if(c.dataset.motion!==motion)c.dataset.motion=motion;get('bag').textContent='Litter '+s.score+' / '+TOTAL;get('progress').style.width=(s.distance/FINISH*100)+'%';get('stageTag').textContent=s.mode==='done'?'Finish':s.mode==='ready'?'Trailhead':s.mode==='pause'?'Paused':'Lap '+(s.lap+1)+' / 3';}
  function overlay(show,title,copy,button,mode){get('overlay').hidden=!show;get('headline').textContent=title;get('copy').textContent=copy;get('start').textContent=button;get('mode').textContent=mode;const p=get('pause');p.textContent=s.mode==='pause'?'Resume':'Pause';p.setAttribute('aria-label',p.textContent);hud();}
- function begin(){resetStick();s=fresh();s.mode='run';last=null;glow=0;flash=0;overlay(false,'','','','');get('lap-note').textContent='Lap 1 · '+NAMES[0];setStatus('Follow the bottles. Jump when a hazard gets close.');stick.focus({preventScroll:true});}
+ function begin(){resetStick();s=fresh();s.mode='run';last=null;glow=0;flash=0;overlay(false,'','','','');get('lap-note').textContent='Lap 1 · '+NAMES[0];setStatus('Follow the bottles. Jump when a hazard gets close.');focusControls();}
  function emit(event,type){
   if(event==='collect'){setStatus('Nice pickup! '+s.score+' of '+TOTAL+' pieces of litter.');glow=.45;}
   else if(event==='jump'){setStatus(type==='water'?'You cleared the stream!':'Nice jump!');}
@@ -199,17 +226,32 @@ if(typeof document!=='undefined'){
   else{resetStick();saveRun();setStatus('All three laps complete.');overlay(true,s.score===TOTAL?'Trailkeeper!':'Trail complete!', 'Three laps! You picked up '+s.score+' of '+TOTAL+' pieces of litter.', 'Run it again',s.score===TOTAL?'You left the trail better than you found it.':'Try another run and see what you can spot.');get('start').focus({preventScroll:true});}
   hud();
  }
- function toggle(){if(s.mode==='run'){resetStick();s.mode='pause';overlay(true,'Take a breather.','Ruckus can wait. Your place on the trail is saved until you resume.','Resume trail','');get('start').focus({preventScroll:true});}else if(s.mode==='pause'){s.mode='run';last=null;overlay(false,'','','','');stick.focus({preventScroll:true});}}
+ function toggle(){if(s.mode==='run'){resetStick();s.mode='pause';overlay(true,'Take a breather.','Ruckus can wait. Your place on the trail is saved until you resume.','Resume trail','');get('start').focus({preventScroll:true});}else if(s.mode==='pause'){s.mode='run';last=null;overlay(false,'','','','');focusControls();}}
  const start=get('start');start.addEventListener('click',()=>s.mode==='pause'?toggle():begin());
- const take=a=>dispatch(s,a);
+ const take=a=>{if(dispatch(s,a))hud();};
+ const modeButton=get('control-mode'), tapPad=get('tap-pad');
+ modeButton.addEventListener('click',()=>{
+  resetStick();
+  const useButtons=tapPad.hidden;
+  tapPad.hidden=!useButtons;stick.hidden=useButtons;
+  modeButton.setAttribute('aria-pressed',String(useButtons));
+  modeButton.textContent=useButtons?'Use joystick':'Use big buttons';
+  get('stick-help').innerHTML=useButtons?'Tap Left, Jump, or Right.':'<strong>Keep your thumb here.</strong><br>Left or right to steer. Up to jump.';
+ });
+ for(const button of tapPad.querySelectorAll('button')){
+  const val=button.dataset.move, action=val==='jump'?val:Number(val);
+  button.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();take(action);});
+  button.addEventListener('click',e=>{if(e.detail===0)take(action);});
+ }
+ function focusControls(){(tapPad.hidden?stick:tapPad.querySelector('button')).focus({preventScroll:true});}
  get('pause').addEventListener('click',toggle);
  document.addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
-  if(e.key.toLowerCase()==='p'||e.key==='Escape'){if(s.mode!=='run'&&s.mode!=='pause')return;e.preventDefault();toggle();return;}
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key.toLowerCase()==='p'||e.key==='Escape'){if(e.repeat)return;if(s.mode!=='run'&&s.mode!=='pause')return;e.preventDefault();toggle();return;}
   if(s.mode!=='run')return;
   const a=({'ArrowLeft':-1,'ArrowRight':1,'ArrowUp':'jump',' ':'jump'})[e.key];
-  if(a===undefined)return;
-  e.preventDefault();take(a);
+  if(a===undefined||(e.key===' '&&e.target.closest?.('button,a')))return;
+  e.preventDefault();if(!e.repeat)take(a);
  });
  function resetStick(){
   const id=activeStick?.id;activeStick=null;
