@@ -85,6 +85,7 @@ function chapter(c){
   return;
  }
  head(el,'CHAPTER '+(c.chapterNumber??(chapters.indexOf(c)+2))+' • '+(w?.title??c.subtitle).toUpperCase(),c.title);
+ window.oceanJigsaw?.mount(el,c.slug);
  const card=n('div','lesson-body'), scene=pictures?.cover||vx.themes[c.slug]||'ranger';card.append(vx.art(scene,'ex-hero-art'),n('p','kicker dark','ASK'),n('p','intro',c.ask));
  const labels=c.visualLabels??(c.slug==='water'?['Sunlight • bright','Twilight • dim','Midnight • no sunlight']:c.slug==='map'?['Pacific','Atlantic','Indian','Arctic','Southern']:[]);
  if(labels.length){const key=n('ul','field-key '+c.slug);key.setAttribute('aria-label',c.slug==='water'?'Light zones from shallow to deep':c.slug==='map'?'The five ocean regions':'Clues in this chapter');labels.forEach(label=>key.append(n('li','',label)));card.append(key);}
